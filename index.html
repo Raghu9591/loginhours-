@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Login Hours Guaranteed Earnings | Rapido Captain</title>
+<style>
+  :root { --yellow:#FFD60A; --yellow-dark:#E6BE00; --black:#0B0B0F; --ink:#1A1A22; --muted:#6B6B78; --radius:18px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Gujarati","Noto Sans Gurmukhi","Noto Sans Oriya","Noto Sans Arabic",Helvetica,Arial,sans-serif; background:#F5F5F7; color:var(--ink); padding-bottom:96px; }
+  #mg-slot { display:none; }
+
+  .header { background:#fff; padding:22px 16px 14px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .header img { width:150px; height:auto; display:block; }
+  .city-pill { font-size:12px; font-weight:700; background:var(--black); color:var(--yellow); padding:4px 12px; border-radius:999px; }
+
+  .hero { background:linear-gradient(170deg,#1B1B26 0%,var(--black) 75%); color:#fff; text-align:center; padding:22px 18px 28px; }
+  .hero h1 { font-size:clamp(26px,8vw,36px); font-weight:900; line-height:1.1; text-transform:uppercase; }
+  .hero h1 span { color:var(--yellow); }
+  .hero .sub { margin-top:8px; font-size:15px; color:#D7D7E0; }
+
+  section { padding:22px 16px; max-width:560px; margin:0 auto; }
+  h2 { font-size:18px; font-weight:900; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  h2::before { content:""; width:5px; height:18px; background:var(--yellow); border-radius:3px; }
+
+  .video-wrap { position:relative; border-radius:var(--radius); overflow:hidden; background:#000; aspect-ratio:9/16; max-width:300px; margin:0 auto; box-shadow:0 10px 26px rgba(0,0,0,.2); }
+  .video-wrap video { width:100%; height:100%; object-fit:cover; display:block; }
+  .play-btn { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:72px; height:72px; border-radius:50%; border:none; background:var(--yellow); color:var(--black); font-size:30px; padding-left:6px; box-shadow:0 6px 18px rgba(0,0,0,.4); cursor:pointer; }
+  .play-btn.hidden { display:none; }
+
+  .tiers { background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.08); }
+  .tier-head,.tier-row { display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:14px 16px; }
+  .tier-head { background:var(--black); color:var(--yellow); font-size:12px; font-weight:800; text-transform:uppercase; }
+  .tier-row { border-top:1px solid #ECECF1; }
+  .tier-row:nth-child(even) { background:#FAFAFC; }
+  .tier-row.best { background:#FFF8CC; }
+  .tier-row .hrs { font-size:18px; font-weight:800; }
+  .tier-row .amt { font-size:26px; font-weight:900; text-align:right; }
+  .tier-row .amt::before { content:"₹"; font-size:18px; margin-right:2px; }
+  .tag { display:inline-block; font-size:10px; font-weight:800; background:var(--black); color:var(--yellow); padding:2px 6px; border-radius:4px; margin-inline-start:6px; vertical-align:middle; }
+
+  .guarantee { background:#fff; border:2px dashed var(--yellow-dark); border-radius:var(--radius); padding:14px 16px; font-size:15px; text-align:center; }
+  .guarantee strong { background:var(--yellow); padding:0 4px; }
+
+  .notes { background:var(--black); color:#fff; border-radius:var(--radius); padding:14px 16px; font-size:14px; text-align:center; }
+
+  .sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:10; background:#fff; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow:0 -8px 24px rgba(0,0,0,.12); }
+  .btn { display:block; text-align:center; text-decoration:none; background:var(--yellow); color:var(--black); font-weight:900; font-size:18px; padding:16px; border-radius:14px; box-shadow:0 6px 0 var(--yellow-dark); }
+  .btn:active { transform:translateY(3px); box-shadow:0 3px 0 var(--yellow-dark); }
+
+  @media (min-width:720px) {
+    body { padding-bottom:0; }
+    .sticky-cta { position:sticky; bottom:16px; max-width:560px; margin:0 auto 24px; border-radius:18px; }
+  }
+</style>
+</head>
+<body>
+<div id="mg-slot"></div>
+
+<header class="header">
+  <img src="https://d1qu3jpdhlfovf.cloudfront.net/1469694336/assets/b200d6e0adde4ddebe53aea3589872fb.png" onerror="this.onerror=null;this.src='captain_logo.png';" alt="Rapido Captain">
+  <div class="city-pill" id="cityPill">Your city</div>
+</header>
+
+<div class="hero">
+  <h1><span id="h1a"></span> <span id="h1b"></span></h1>
+  <p class="sub" id="heroSub"></p>
+</div>
+
+<section>
+  <div class="video-wrap">
+    <video id="vid" src="login_hours_video.mp4" poster="login_hours_thumb.jpg" playsinline controls preload="metadata"></video>
+    <button class="play-btn" id="playBtn" aria-label="Play video">&#9654;</button>
+  </div>
+</section>
+
+<section>
+  <h2 id="tierH2"></h2>
+  <div class="tiers" id="tiers">
+    <div class="tier-head"><div id="colHours"></div><div id="colAmt" style="text-align:end"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="guarantee"><span id="g1"></span> <strong id="g2"></strong></div>
+</section>
+
+<section>
+  <div class="notes" id="notes"></div>
+</section>
+
+<div class="sticky-cta">
+  <a class="btn" id="ctaBtn" href="#"></a>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG
+   ========================================================= */
+const CONFIG = {
+  tiers: [
+    { hours: 3, amount: 200 },
+    { hours: 5, amount: 350, best: true },
+    { hours: 8, amount: 500 }
+  ],
+  // Per-city: label (English name), lang (language code), tag (MG tag type)
+  cities: {
+ "chamarajnagar": {
+  "label": "Chamarajnagar",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "ambur": {
+  "label": "Ambur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "etah": {
+  "label": "Etah",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "theni": {
+  "label": "Theni",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "cuddalore": {
+  "label": "Cuddalore",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "shaheed-bhagat-singh-nagar": {
+  "label": "Shaheed Bhagat Singh Nagar",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "faridkot": {
+  "label": "Faridkot",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "bijnor": {
+  "label": "Bijnor",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "balurghat": {
+  "label": "Balurghat",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "bulandshahr": {
+  "label": "Bulandshahr",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "fatehgarh-sahib": {
+  "label": "Fatehgarh Sahib",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "digha": {
+  "label": "Digha",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "rajpura": {
+  "label": "Rajpura",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "chandausi": {
+  "label": "Chandausi",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "tiruvalluru": {
+  "label": "Tiruvalluru",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "mahoba": {
+  "label": "Mahoba",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sirmaur": {
+  "label": "Sirmaur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "hapur": {
+  "label": "Hapur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kasganj": {
+  "label": "Kasganj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "solan": {
+  "label": "Solan",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "tarn-taran": {
+  "label": "Tarn Taran",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "sidhi": {
+  "label": "Sidhi",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sasaram": {
+  "label": "Sasaram",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "auraiya": {
+  "label": "Auraiya",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "rajapalayam": {
+  "label": "Rajapalayam",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "ambedkar-nagar": {
+  "label": "Ambedkar Nagar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "mahasamund": {
+  "label": "Mahasamund",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "gohana": {
+  "label": "Gohana",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "amroha": {
+  "label": "Amroha",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "basirhat": {
+  "label": "Basirhat",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "singrauli": {
+  "label": "Singrauli",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kannauj": {
+  "label": "Kannauj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "bhadohi": {
+  "label": "Bhadohi",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "udaipur-tri": {
+  "label": "Udaipur Tri",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "pratapgarh": {
+  "label": "Pratapgarh (Rajasthan)",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "jangipur": {
+  "label": "Jangipur",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "perambalur": {
+  "label": "Perambalur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "gadag": {
+  "label": "Gadag",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "dankuni": {
+  "label": "Dankuni",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "deoband": {
+  "label": "Deoband",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "omkareshwar": {
+  "label": "Omkareshwar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "ramanagara": {
+  "label": "Ramanagara",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "chitrakoot": {
+  "label": "Chitrakoot",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "nainital": {
+  "label": "Nainital",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sambhal": {
+  "label": "Sambhal",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "morinda": {
+  "label": "Morinda",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "amethi": {
+  "label": "Amethi",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "phusro-bermo-bokaro-thermal": {
+  "label": "Phusro Bermo Bokaro Thermal",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "chandauli": {
+  "label": "Chandauli",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "tura": {
+  "label": "Tura",
+  "lang": "en",
+  "tag": "Login HR Based"
+ },
+ "raisen": {
+  "label": "Raisen",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "nuh": {
+  "label": "Nuh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "pratapgarh-up": {
+  "label": "Pratapgarh (UP)",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "tirupathur": {
+  "label": "Tirupathur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "jhumri-tilaiya": {
+  "label": "Jhumri Tilaiya",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "doddaballapura": {
+  "label": "Doddaballapura",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "gumla": {
+  "label": "Gumla",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "chomu": {
+  "label": "Chomu",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "arakkonam": {
+  "label": "Arakkonam",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "hodal": {
+  "label": "Hodal",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "halol": {
+  "label": "Halol",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "malerkotla": {
+  "label": "Malerkotla",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "sattenapalle": {
+  "label": "Sattenapalle",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "lohardaga": {
+  "label": "Lohardaga",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sheohar": {
+  "label": "Sheohar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "balrampur": {
+  "label": "Balrampur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "gurdaspur": {
+  "label": "Gurdaspur",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "jetpur": {
+  "label": "Jetpur",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "supaul": {
+  "label": "Supaul",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "madhepura": {
+  "label": "Madhepura",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "buxar": {
+  "label": "Buxar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "hindaun": {
+  "label": "Hindaun",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "robertsganj": {
+  "label": "Robertsganj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "maharajganj": {
+  "label": "Maharajganj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "chaibasa": {
+  "label": "Chaibasa",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "chakradharpur": {
+  "label": "Chakradharpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "una": {
+  "label": "Una (Himachal Pradesh)",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "garhwa": {
+  "label": "Garhwa",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "chikkaballapur": {
+  "label": "Chikkaballapur",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "kusinagar": {
+  "label": "Kusinagar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "lalganj": {
+  "label": "Lalganj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "robertsonpet": {
+  "label": "Robertsonpet",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "dausa": {
+  "label": "Dausa",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "gola-gokaran-nath": {
+  "label": "Gola Gokaran Nath",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "byasanagar": {
+  "label": "Byasanagar",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "repalle": {
+  "label": "Repalle",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "neyveli": {
+  "label": "Neyveli",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "viramgam": {
+  "label": "Viramgam",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "dabra": {
+  "label": "Dabra",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "tenkasi-kadayanallur": {
+  "label": "Tenkasi Kadayanallur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "lakhisarai": {
+  "label": "Lakhisarai",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "malappuram": {
+  "label": "Malappuram",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "kasargod": {
+  "label": "Kasargod",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "jagraon": {
+  "label": "Jagraon",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "goalpara": {
+  "label": "Goalpara",
+  "lang": "as",
+  "tag": "Login HR Based"
+ },
+ "keshod": {
+  "label": "Keshod",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "ponnur": {
+  "label": "Ponnur",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "sheopur": {
+  "label": "Sheopur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "najibabad": {
+  "label": "Najibabad",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "dabhoi": {
+  "label": "Dabhoi",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "palani": {
+  "label": "Palani",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "jalaun": {
+  "label": "Jalaun",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "palitana": {
+  "label": "Palitana",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "krishnagiri": {
+  "label": "Krishnagiri",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "tindivanam": {
+  "label": "Tindivanam",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "anantnag": {
+  "label": "Anantnag",
+  "lang": "ur",
+  "tag": "Login HR Based"
+ },
+ "barwani": {
+  "label": "Barwani",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "harihara": {
+  "label": "Harihara",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "nimbahera": {
+  "label": "Nimbahera",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "bina-etawa": {
+  "label": "Bina - Etawa",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sheikhpura": {
+  "label": "Sheikhpura",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "khambhat": {
+  "label": "Khambhat",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "savarkundla": {
+  "label": "Savarkundla",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "karauli": {
+  "label": "Karauli",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sirsi": {
+  "label": "Sirsi",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "paradeep": {
+  "label": "Paradeep",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "ranebennuru": {
+  "label": "Ranebennuru",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "mansa": {
+  "label": "Mansa",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "thodupuzha": {
+  "label": "Thodupuzha",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "karwar": {
+  "label": "Karwar",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "nagapattinam": {
+  "label": "Nagapattinam",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "thalassery": {
+  "label": "Thalassery",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "nedumangad": {
+  "label": "Nedumangad",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "jaleswar": {
+  "label": "Jaleswar",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "bagalkote": {
+  "label": "Bagalkote",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "nabha": {
+  "label": "Nabha",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "jamtara": {
+  "label": "Jamtara",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "jagatsinghpur": {
+  "label": "Jagatsinghpur",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "mandla": {
+  "label": "Mandla",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "jamui": {
+  "label": "Jamui",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "soro": {
+  "label": "Soro",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "arambag-tarakeshwar": {
+  "label": "Arambag-Tarakeshwar",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "forbesganj": {
+  "label": "Forbesganj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "ramnagar": {
+  "label": "Ramnagar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "dhubri": {
+  "label": "Dhubri",
+  "lang": "as",
+  "tag": "Login HR Based"
+ },
+ "pattukkottai": {
+  "label": "Pattukkottai",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "fazilka": {
+  "label": "Fazilka",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "madhupur": {
+  "label": "Madhupur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "dhuliyan": {
+  "label": "Dhuliyan",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "godda": {
+  "label": "Godda",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "hamirpur": {
+  "label": "Hamirpur (UP)",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "dhamtari": {
+  "label": "Dhamtari",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sant-kabir-nagar": {
+  "label": "Sant Kabir Nagar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "surajpur": {
+  "label": "Surajpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "alappuzha": {
+  "label": "Alappuzha",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "dhrangadhra": {
+  "label": "Dhrangadhra",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "fatwah": {
+  "label": "Fatwah",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "chalakudy": {
+  "label": "Chalakudy",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "baloda-bazar": {
+  "label": "Baloda Bazar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "panna": {
+  "label": "Panna",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "neyyattinkara": {
+  "label": "Neyyattinkara",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "muvattupuzha": {
+  "label": "Muvattupuzha",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "rajgarh": {
+  "label": "Rajgarh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "gulaothi": {
+  "label": "Gulaothi",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "chaudwar": {
+  "label": "Chaudwar",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "pakur": {
+  "label": "Pakur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "attingal": {
+  "label": "Attingal",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "kaushambi": {
+  "label": "Kaushambi",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "dimapur": {
+  "label": "Dimapur",
+  "lang": "en",
+  "tag": "Login HR Based"
+ },
+ "mahmudabad": {
+  "label": "Mahmudabad",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "chhibramau": {
+  "label": "Chhibramau",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kallakurichi": {
+  "label": "Kallakurichi",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "mettur": {
+  "label": "Mettur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "mayiladuthurai": {
+  "label": "Mayiladuthurai",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "attur": {
+  "label": "Attur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "chintamani": {
+  "label": "Chintamani",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "nagina-dhampur-seohara": {
+  "label": "Nagina Dhampur Seohara",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "basavakalyan": {
+  "label": "Basavakalyan",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "bhabua": {
+  "label": "Bhabua",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "chandpur": {
+  "label": "Chandpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "puttur": {
+  "label": "Puttur",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "gobichettipalayam": {
+  "label": "Gobichettipalayam",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "kollegal": {
+  "label": "Kollegal",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "kanakapura": {
+  "label": "Kanakapura",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "kunnamkulam": {
+  "label": "Kunnamkulam",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "budhana": {
+  "label": "Budhana",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "tiptur": {
+  "label": "Tiptur",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "jahangirabad": {
+  "label": "Jahangirabad",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sahaswan": {
+  "label": "Sahaswan",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "north-tripura": {
+  "label": "North Tripura",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "raxaul": {
+  "label": "Raxaul",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "jharsuguda-brajrajnagar": {
+  "label": "Jharsuguda Brajrajnagar",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "ganj-basoda": {
+  "label": "Ganj Basoda",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "jaora": {
+  "label": "Jaora",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "lanka": {
+  "label": "Lanka",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "diamond-harbour": {
+  "label": "Diamond Harbour",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "chidambaram": {
+  "label": "Chidambaram",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "dharapuram": {
+  "label": "Dharapuram",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "virudhachalam": {
+  "label": "Virudhachalam",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "gangavathi": {
+  "label": "Gangavathi",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "karaikal": {
+  "label": "Karaikal",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "cherthala": {
+  "label": "Cherthala",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "sindhanur": {
+  "label": "Sindhanur",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "imphal": {
+  "label": "Imphal",
+  "lang": "en",
+  "tag": "Login HR Based"
+ },
+ "sankarankoil": {
+  "label": "Sankarankoil",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "thiruchendur": {
+  "label": "Thiruchendur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "challakere": {
+  "label": "Challakere",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "kuzhithurai": {
+  "label": "Kuzhithurai",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "husnabad": {
+  "label": "Husnabad",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "thiruvarur": {
+  "label": "Thiruvarur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "barh": {
+  "label": "Barh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "gokak": {
+  "label": "Gokak",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "kayamkulam": {
+  "label": "Kayamkulam",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "gajraula-hasanpur": {
+  "label": "Gajraula Hasanpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "varkala": {
+  "label": "Varkala",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "mangrol": {
+  "label": "Mangrol",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "kabirdham": {
+  "label": "Kabirdham",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "mandvi": {
+  "label": "Mandvi",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "chirmiri": {
+  "label": "Chirmiri",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "samana": {
+  "label": "Samana",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "tilhar": {
+  "label": "Tilhar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "aruppukkottai": {
+  "label": "Aruppukkottai",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "hiriyur": {
+  "label": "Hiriyur",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "sivaganga": {
+  "label": "Sivaganga",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "yadgiri": {
+  "label": "Yadgiri",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "mannargudi": {
+  "label": "Mannargudi",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "taliparamba": {
+  "label": "Taliparamba",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "sandila": {
+  "label": "Sandila",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sabarkantha": {
+  "label": "Sabarkantha",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "gudiyatham-pernampattu": {
+  "label": "Gudiyatham Pernampattu",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "edappadi": {
+  "label": "Edappadi",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "ottappalam": {
+  "label": "Ottappalam",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "cumbum": {
+  "label": "Cumbum",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "sagara": {
+  "label": "Sagara",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "kyathanpally": {
+  "label": "Kyathanpally",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "shahabad": {
+  "label": "Shahabad",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "thiruvalla": {
+  "label": "Thiruvalla",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "khambhalia": {
+  "label": "Khambhalia",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "sitarganj": {
+  "label": "Sitarganj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "srisailam": {
+  "label": "Srisailam",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "gomoh": {
+  "label": "Gomoh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "limbdi": {
+  "label": "Limbdi",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "upleta": {
+  "label": "Upleta",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "diu": {
+  "label": "Diu",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "dakor": {
+  "label": "Dakor",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "rajampet": {
+  "label": "Rajampet",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "chotila": {
+  "label": "Chotila",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "vatakara": {
+  "label": "Vatakara",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "pendra": {
+  "label": "Pendra",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sira": {
+  "label": "Sira",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "thangadh": {
+  "label": "Thangadh",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "payyanur": {
+  "label": "Payyanur",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "masaurhi": {
+  "label": "Masaurhi",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "changanassery": {
+  "label": "Changanassery",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "chavakkad": {
+  "label": "Chavakkad",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "daman": {
+  "label": "Daman",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "bhind": {
+  "label": "Bhind",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "nalagarh": {
+  "label": "Nalagarh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "bagaha": {
+  "label": "Bagaha",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "mokama": {
+  "label": "Mokama",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "anuppur": {
+  "label": "Anuppur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "deeg": {
+  "label": "Deeg",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "baghpat": {
+  "label": "Baghpat",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "mungeli": {
+  "label": "Mungeli",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "dindori": {
+  "label": "Dindori",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "thorrur": {
+  "label": "Thorrur",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "mandya": {
+  "label": "Mandya",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "niwari": {
+  "label": "Niwari",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "arani": {
+  "label": "Arani",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "ashta": {
+  "label": "Ashta",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "inamkulathur": {
+  "label": "Inamkulathur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "tirur": {
+  "label": "Tirur",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "deograh": {
+  "label": "Deograh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kanhangad": {
+  "label": "Kanhangad",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "mandi-dabwali": {
+  "label": "Mandi Dabwali",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kandukur": {
+  "label": "Kandukur",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "bhachau": {
+  "label": "Bhachau",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "kangra": {
+  "label": "Kangra",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "mauranipur": {
+  "label": "Mauranipur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kullu": {
+  "label": "Kullu",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "ghatal": {
+  "label": "Ghatal",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "chengannur": {
+  "label": "Chengannur",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "gohad": {
+  "label": "Gohad",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kairana": {
+  "label": "Kairana",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "gangarampur": {
+  "label": "Gangarampur",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "atrauli": {
+  "label": "Atrauli",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "perinthalmanna": {
+  "label": "Perinthalmanna",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "panruti": {
+  "label": "Panruti",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "benipur": {
+  "label": "Benipur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "karunagappalli": {
+  "label": "Karunagappalli",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "palampur": {
+  "label": "Palampur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "agar": {
+  "label": "Agar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "jhabua": {
+  "label": "Jhabua",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "manapparai": {
+  "label": "Manapparai",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "paramakudi": {
+  "label": "Paramakudi",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "sarni": {
+  "label": "Sarni",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "macherla": {
+  "label": "Macherla",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "ooty": {
+  "label": "Ooty",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "arwal": {
+  "label": "Arwal",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "irinjalakuda": {
+  "label": "Irinjalakuda",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "ettumanoor": {
+  "label": "Ettumanoor",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "chandrapura": {
+  "label": "Chandrapura",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "aonla": {
+  "label": "Aonla",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "bisalpur": {
+  "label": "Bisalpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "jasdan": {
+  "label": "Jasdan",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "dhanera": {
+  "label": "Dhanera",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "kevadia": {
+  "label": "Kevadia",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "kodinar": {
+  "label": "Kodinar",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "moonniyur-thennala-tirurangadi": {
+  "label": "Moonniyur Thennala Tirurangadi",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "laharpur": {
+  "label": "Laharpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "dhandhuka": {
+  "label": "Dhandhuka",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "mavelikkara": {
+  "label": "Mavelikkara",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "radhanpur": {
+  "label": "Radhanpur",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "bari": {
+  "label": "Bari",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "khurai": {
+  "label": "Khurai",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "shahapur": {
+  "label": "Shahapur",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "dhrol": {
+  "label": "Dhrol",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "kiratpur": {
+  "label": "Kiratpur",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "shri-dungargarh": {
+  "label": "Shri Dungargarh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "mukerian": {
+  "label": "Mukerian",
+  "lang": "pa",
+  "tag": "Login HR Based"
+ },
+ "ilkal": {
+  "label": "Ilkal",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "sendhwa": {
+  "label": "Sendhwa",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "nasirabad": {
+  "label": "Nasirabad",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "biswan": {
+  "label": "Biswan",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "palamaner": {
+  "label": "Palamaner",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "umaria": {
+  "label": "Umaria",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "koraput": {
+  "label": "Koraput",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "una-gj": {
+  "label": "Una (Gujarat)",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "koyilandy": {
+  "label": "Koyilandy",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "halvad": {
+  "label": "Halvad",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "rajula": {
+  "label": "Rajula",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "rajpipla": {
+  "label": "Rajpipla",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "kottarakara": {
+  "label": "Kottarakara",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "pathanamthitta": {
+  "label": "Pathanamthitta",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "chhota-udaipur": {
+  "label": "Chhota Udaipur",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "kapadvanj": {
+  "label": "Kapadvanj",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "kottakkal": {
+  "label": "Kottakkal",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "simdega": {
+  "label": "Simdega",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "bemetara": {
+  "label": "Bemetara",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "anandapur": {
+  "label": "Anandapur",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "shravasti": {
+  "label": "Shravasti",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "ahilyanagar": {
+  "label": "Ahilyanagar",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "akola": {
+  "label": "Akola",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "baramati": {
+  "label": "Baramati",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "dhule": {
+  "label": "Dhule",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "ichalkaranji": {
+  "label": "Ichalkaranji",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "jalna": {
+  "label": "Jalna",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "sangli": {
+  "label": "Sangli",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "wardha": {
+  "label": "Wardha",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "kalpi": {
+  "label": "Kalpi",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "konch": {
+  "label": "Konch",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "jajpur": {
+  "label": "Jajpur",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "mangaldoi": {
+  "label": "Mangaldoi",
+  "lang": "as",
+  "tag": "Login HR Based"
+ },
+ "barpeta": {
+  "label": "Barpeta",
+  "lang": "as",
+  "tag": "Login HR Based"
+ },
+ "chatra": {
+  "label": "Chatra",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "karad": {
+  "label": "Karad",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "arasikere": {
+  "label": "Arasikere",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "hilsa": {
+  "label": "Hilsa",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "hunsur": {
+  "label": "Hunsur",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "mulbagal": {
+  "label": "Mulbagal",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "chamoli": {
+  "label": "Chamoli",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "rayadurg": {
+  "label": "Rayadurg",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "punganur": {
+  "label": "Punganur",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "banswada": {
+  "label": "Banswada",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "devarakonda": {
+  "label": "Devarakonda",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "kopargaon": {
+  "label": "Kopargaon",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "beed": {
+  "label": "Beed",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "pandharpur": {
+  "label": "Pandharpur",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "sarthebari": {
+  "label": "Sarthebari",
+  "lang": "as",
+  "tag": "Login HR Based"
+ },
+ "ishwarpur": {
+  "label": "Ishwarpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "washim": {
+  "label": "Washim",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "rabkavi-banhatti-jamkhandi": {
+  "label": "Rabkavi Banhatti Jamkhandi",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "hingoli": {
+  "label": "Hingoli",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "tirumalagiri": {
+  "label": "Tirumalagiri",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "chiplun": {
+  "label": "Chiplun",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "kendrapada": {
+  "label": "Kendrapada",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "kandachipuram": {
+  "label": "Kandachipuram",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "daund": {
+  "label": "Daund",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "laxmangarh": {
+  "label": "Laxmangarh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "barbil": {
+  "label": "Barbil",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "gunnaur": {
+  "label": "Gunnaur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "tiloi": {
+  "label": "Tiloi",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kunda": {
+  "label": "Kunda",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "sirathu": {
+  "label": "Sirathu",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kadur": {
+  "label": "Kadur",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "daudnagar": {
+  "label": "Daudnagar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "haidargarh": {
+  "label": "Haidargarh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "canning": {
+  "label": "Canning",
+  "lang": "bn",
+  "tag": "Login HR Based"
+ },
+ "rosera": {
+  "label": "Rosera",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "magadi": {
+  "label": "Magadi",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "jamwa-ramgarh": {
+  "label": "Jamwa Ramgarh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "bagodara": {
+  "label": "Bagodara",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "alibag": {
+  "label": "Alibag",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "nalbari": {
+  "label": "Nalbari",
+  "lang": "as",
+  "tag": "Login HR Based"
+ },
+ "niwai": {
+  "label": "Niwai",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "osmanabad": {
+  "label": "Osmanabad",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "ratnagiri": {
+  "label": "Ratnagiri",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "nandurbar": {
+  "label": "Nandurbar",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "yavatmal": {
+  "label": "Yavatmal",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "sinnar": {
+  "label": "Sinnar",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "sangamner": {
+  "label": "Sangamner",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "tehri-garhwal": {
+  "label": "Tehri Garhwal",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "rath": {
+  "label": "Rath",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "turaiyur": {
+  "label": "Turaiyur",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "puttaparthi": {
+  "label": "Puttaparthi",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "meza": {
+  "label": "Meza",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "mundra": {
+  "label": "Mundra",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "unchahar": {
+  "label": "Unchahar",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "shornur": {
+  "label": "Shornur",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "cheyyar": {
+  "label": "Cheyyar",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "kaisarganj": {
+  "label": "Kaisarganj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "khamgaon-shegaon": {
+  "label": "Khamgaon Shegaon",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "bhusawal": {
+  "label": "Bhusawal",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "malegaon": {
+  "label": "Malegaon",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "pileru": {
+  "label": "Pileru",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "kunigal": {
+  "label": "Kunigal",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "shri-madhopur": {
+  "label": "Shri Madhopur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "bah": {
+  "label": "Bah",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "madhira": {
+  "label": "Madhira",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "hamirpur-hp": {
+  "label": "Hamirpur (Himachal Pradesh)",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "koduvally": {
+  "label": "Koduvally",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "mukkam": {
+  "label": "Mukkam",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "lunawada": {
+  "label": "Lunawada",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "siruguppa": {
+  "label": "Siruguppa",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "nipani": {
+  "label": "Nipani",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "khunti": {
+  "label": "Khunti",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kohima": {
+  "label": "Kohima",
+  "lang": "en",
+  "tag": "Login HR Based"
+ },
+ "buldhana": {
+  "label": "Buldhana",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "bhadravati-wani": {
+  "label": "Bhadravati Wani",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "shirpur-warwade": {
+  "label": "Shirpur - Warwade",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "phaltan": {
+  "label": "Phaltan",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "shrirampur": {
+  "label": "Shrirampur",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "narkatiaganj": {
+  "label": "Narkatiaganj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "barshi": {
+  "label": "Barshi",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "ponnani": {
+  "label": "Ponnani",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "sultan-bathery": {
+  "label": "Sultan Bathery",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "balasinor": {
+  "label": "Balasinor",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "phulera": {
+  "label": "Phulera",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "titilagarh": {
+  "label": "Titilagarh",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "nagamangala": {
+  "label": "Nagamangala",
+  "lang": "kn",
+  "tag": "Login HR Based"
+ },
+ "biaora": {
+  "label": "Biaora",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "gogri-jamalpur": {
+  "label": "Gogri Jamalpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "puranpur": {
+  "label": "Puranpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "kishunganj": {
+  "label": "Kishunganj",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "north-bastar-kanker": {
+  "label": "North Bastar Kanker",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "safipur": {
+  "label": "Safipur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "valanchery": {
+  "label": "Valanchery",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "gadchiroli": {
+  "label": "Gadchiroli",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "bhandara": {
+  "label": "Bhandara",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "ambajogai": {
+  "label": "Ambajogai",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "shahada": {
+  "label": "Shahada",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "achalpur": {
+  "label": "Achalpur",
+  "lang": "mr",
+  "tag": "Login HR Based"
+ },
+ "bodeli": {
+  "label": "Bodeli",
+  "lang": "gu",
+  "tag": "Login HR Based"
+ },
+ "behror": {
+  "label": "Behror",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "radhapuram": {
+  "label": "Radhapuram",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ },
+ "kalpetta": {
+  "label": "Kalpetta",
+  "lang": "ml",
+  "tag": "Login HR Based"
+ },
+ "sikandarpur": {
+  "label": "Sikandarpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "nayagarh": {
+  "label": "Nayagarh",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "sundargarh": {
+  "label": "Sundargarh",
+  "lang": "or",
+  "tag": "Login HR Based"
+ },
+ "shujalpur": {
+  "label": "Shujalpur",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "aiza": {
+  "label": "Aiza",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "awagarh": {
+  "label": "Awagarh",
+  "lang": "hi",
+  "tag": "Login HR Based"
+ },
+ "utnur": {
+  "label": "Utnur",
+  "lang": "te",
+  "tag": "Login HR Based"
+ },
+ "valparai": {
+  "label": "Valparai",
+  "lang": "ta",
+  "tag": "Login HR Based"
+ }
+},
+  defaultCity: "default",
+  ctaUrl: "https://example.com/go-online",
+  // Paste the MG tag snippet for each tag type here
+  mgTags: { "Login HR Based": "" },
+  globalMgTag: ""
+};
+
+/* =========================================================
+   TRANSLATIONS (review by a native speaker before going live)
+   ========================================================= */
+const I18N = {
+  en: { dir:"ltr", h1a:"Login &", h1b:"earn guaranteed", sub:"Stay online for the hours below and lock in your earnings.", h2:"Login & earn", colHours:"Login time", colAmt:"Guaranteed", popular:"POPULAR", hours:"Hours", g1:"If your earnings are less than the guaranteed amount,", g2:"Rapido will pay the difference.", notes:"Stay online 8:00 AM – 9:00 PM · Fake rides are not counted", cta:"Go Online & Start Earning", fallbackCity:"Your city" },
+  hi: { dir:"ltr", h1a:"लॉगिन करें और", h1b:"गारंटीड कमाई पाएं", sub:"नीचे दिए घंटों तक ऑनलाइन रहें और अपनी कमाई पक्की करें।", h2:"लॉगिन करें और कमाएं", colHours:"लॉगिन समय", colAmt:"गारंटीड", popular:"लोकप्रिय", hours:"घंटे", g1:"अगर आपकी कमाई गारंटीड राशि से कम है, तो", g2:"Rapido अंतर की राशि देगा।", notes:"सुबह 8:00 से रात 9:00 बजे तक ऑनलाइन रहें · फेक राइड्स गिनी नहीं जाएंगी", cta:"ऑनलाइन जाएं और कमाई शुरू करें", fallbackCity:"आपका शहर" },
+  ta: { dir:"ltr", h1a:"உள்நுழைந்து", h1b:"உத்தரவாத வருமானம் பெறுங்கள்", sub:"கீழே உள்ள நேரம் வரை ஆன்லைனில் இருங்கள், உங்கள் வருமானம் உறுதி.", h2:"உள்நுழைந்து சம்பாதியுங்கள்", colHours:"உள்நுழைவு நேரம்", colAmt:"உத்தரவாதம்", popular:"பிரபலம்", hours:"மணி", g1:"உங்கள் வருமானம் உத்தரவாதத் தொகையை விடக் குறைவாக இருந்தால்,", g2:"வித்தியாசத் தொகையை Rapido செலுத்தும்.", notes:"காலை 8:00 முதல் இரவு 9:00 வரை ஆன்லைனில் இருங்கள் · போலி ரைடுகள் கணக்கில் சேராது", cta:"ஆன்லைனுக்கு வந்து சம்பாதிக்கத் தொடங்கு", fallbackCity:"உங்கள் நகரம்" },
+  kn: { dir:"ltr", h1a:"ಲಾಗಿನ್ ಮಾಡಿ ಮತ್ತು", h1b:"ಖಾತರಿ ಗಳಿಕೆ ಪಡೆಯಿರಿ", sub:"ಕೆಳಗಿನ ಗಂಟೆಗಳವರೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ ಮತ್ತು ನಿಮ್ಮ ಗಳಿಕೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.", h2:"ಲಾಗಿನ್ ಮಾಡಿ ಗಳಿಸಿ", colHours:"ಲಾಗಿನ್ ಸಮಯ", colAmt:"ಖಾತರಿ", popular:"ಜನಪ್ರಿಯ", hours:"ಗಂಟೆ", g1:"ನಿಮ್ಮ ಗಳಿಕೆ ಖಾತರಿ ಮೊತ್ತಕ್ಕಿಂತ ಕಡಿಮೆಯಿದ್ದರೆ,", g2:"ವ್ಯತ್ಯಾಸವನ್ನು Rapido ಪಾವತಿಸುತ್ತದೆ.", notes:"ಬೆಳಿಗ್ಗೆ 8:00 ರಿಂದ ರಾತ್ರಿ 9:00 ರವರೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ · ನಕಲಿ ರೈಡ್‌ಗಳನ್ನು ಎಣಿಸಲಾಗುವುದಿಲ್ಲ", cta:"ಆನ್‌ಲೈನ್ ಆಗಿ ಗಳಿಸಲು ಪ್ರಾರಂಭಿಸಿ", fallbackCity:"ನಿಮ್ಮ ನಗರ" },
+  te: { dir:"ltr", h1a:"లాగిన్ అవ్వండి,", h1b:"గ్యారంటీ ఆదాయం పొందండి", sub:"కింద ఉన్న గంటల వరకు ఆన్‌లైన్‌లో ఉండి మీ ఆదాయాన్ని పక్కాగా పొందండి.", h2:"లాగిన్ అయ్యి సంపాదించండి", colHours:"లాగిన్ సమయం", colAmt:"గ్యారంటీ", popular:"ప్రాచుర్యం", hours:"గంటలు", g1:"మీ ఆదాయం గ్యారంటీ మొత్తం కంటే తక్కువైతే,", g2:"ఆ తేడాను Rapido చెల్లిస్తుంది.", notes:"ఉదయం 8:00 నుండి రాత్రి 9:00 వరకు ఆన్‌లైన్‌లో ఉండండి · ఫేక్ రైడ్స్ లెక్కించబడవు", cta:"ఆన్‌లైన్‌కి వెళ్లి సంపాదించడం మొదలుపెట్టండి", fallbackCity:"మీ నగరం" },
+  ml: { dir:"ltr", h1a:"ലോഗിൻ ചെയ്ത്", h1b:"ഉറപ്പായ വരുമാനം നേടൂ", sub:"താഴെയുള്ള സമയം വരെ ഓൺലൈനിൽ തുടരൂ, വരുമാനം ഉറപ്പാക്കൂ.", h2:"ലോഗിൻ ചെയ്ത് നേടൂ", colHours:"ലോഗിൻ സമയം", colAmt:"ഉറപ്പായത്", popular:"ജനപ്രിയം", hours:"മണിക്കൂർ", g1:"നിങ്ങളുടെ വരുമാനം ഉറപ്പായ തുകയേക്കാൾ കുറവാണെങ്കിൽ,", g2:"വ്യത്യാസം Rapido നൽകും.", notes:"രാവിലെ 8:00 മുതൽ രാത്രി 9:00 വരെ ഓൺലൈനിൽ തുടരൂ · വ്യാജ റൈഡുകൾ കണക്കാക്കില്ല", cta:"ഓൺലൈനാവൂ, സമ്പാദിച്ചു തുടങ്ങൂ", fallbackCity:"നിങ്ങളുടെ നഗരം" },
+  bn: { dir:"ltr", h1a:"লগইন করুন এবং", h1b:"গ্যারান্টিড আয় পান", sub:"নিচের সময় পর্যন্ত অনলাইনে থাকুন এবং আপনার আয় নিশ্চিত করুন।", h2:"লগইন করে আয় করুন", colHours:"লগইন সময়", colAmt:"গ্যারান্টিড", popular:"জনপ্রিয়", hours:"ঘণ্টা", g1:"আপনার আয় গ্যারান্টিড পরিমাণের কম হলে,", g2:"পার্থক্য Rapido দেবে।", notes:"সকাল ৮:০০ থেকে রাত ৯:০০ পর্যন্ত অনলাইনে থাকুন · ফেক রাইড গণনা হবে না", cta:"অনলাইনে যান, আয় শুরু করুন", fallbackCity:"আপনার শহর" },
+  mr: { dir:"ltr", h1a:"लॉगिन करा आणि", h1b:"हमखास कमाई मिळवा", sub:"खाली दिलेल्या तासांपर्यंत ऑनलाइन रहा आणि तुमची कमाई निश्चित करा.", h2:"लॉगिन करा आणि कमवा", colHours:"लॉगिन वेळ", colAmt:"हमखास", popular:"लोकप्रिय", hours:"तास", g1:"तुमची कमाई हमखास रकमेपेक्षा कमी असल्यास,", g2:"फरकाची रक्कम Rapido देईल.", notes:"सकाळी 8:00 ते रात्री 9:00 ऑनलाइन रहा · फेक राईड मोजल्या जाणार नाहीत", cta:"ऑनलाइन जा आणि कमाई सुरू करा", fallbackCity:"तुमचे शहर" },
+  gu: { dir:"ltr", h1a:"લોગિન કરો અને", h1b:"ગેરંટીડ કમાણી મેળવો", sub:"નીચેના કલાકો સુધી ઓનલાઇન રહો અને તમારી કમાણી પાક્કી કરો.", h2:"લોગિન કરો અને કમાઓ", colHours:"લોગિન સમય", colAmt:"ગેરંટીડ", popular:"લોકપ્રિય", hours:"કલાક", g1:"જો તમારી કમાણી ગેરંટીડ રકમ કરતાં ઓછી હોય, તો", g2:"તફાવતની રકમ Rapido ચૂકવશે.", notes:"સવારે 8:00 થી રાત્રે 9:00 સુધી ઓનલાઇન રહો · ફેક રાઇડ્સ ગણાશે નહીં", cta:"ઓનલાઇન જાઓ અને કમાણી શરૂ કરો", fallbackCity:"તમારું શહેર" },
+  pa: { dir:"ltr", h1a:"ਲਾਗਇਨ ਕਰੋ ਅਤੇ", h1b:"ਗਾਰੰਟੀਡ ਕਮਾਈ ਪਾਓ", sub:"ਹੇਠਾਂ ਦਿੱਤੇ ਘੰਟਿਆਂ ਤੱਕ ਆਨਲਾਈਨ ਰਹੋ ਅਤੇ ਆਪਣੀ ਕਮਾਈ ਪੱਕੀ ਕਰੋ।", h2:"ਲਾਗਇਨ ਕਰੋ ਅਤੇ ਕਮਾਓ", colHours:"ਲਾਗਇਨ ਸਮਾਂ", colAmt:"ਗਾਰੰਟੀ", popular:"ਮਸ਼ਹੂਰ", hours:"ਘੰਟੇ", g1:"ਜੇ ਤੁਹਾਡੀ ਕਮਾਈ ਗਾਰੰਟੀਡ ਰਕਮ ਤੋਂ ਘੱਟ ਹੈ, ਤਾਂ", g2:"ਫ਼ਰਕ ਦੀ ਰਕਮ Rapido ਦੇਵੇਗਾ।", notes:"ਸਵੇਰੇ 8:00 ਤੋਂ ਰਾਤ 9:00 ਤੱਕ ਆਨਲਾਈਨ ਰਹੋ · ਫੇਕ ਰਾਈਡਾਂ ਦੀ ਗਿਣਤੀ ਨਹੀਂ ਹੋਵੇਗੀ", cta:"ਆਨਲਾਈਨ ਜਾਓ ਅਤੇ ਕਮਾਈ ਸ਼ੁਰੂ ਕਰੋ", fallbackCity:"ਤੁਹਾਡਾ ਸ਼ਹਿਰ" },
+  or: { dir:"ltr", h1a:"ଲଗଇନ୍ କରନ୍ତୁ ଏବଂ", h1b:"ନିଶ୍ଚିତ ରୋଜଗାର ପାଆନ୍ତୁ", sub:"ତଳେ ଦିଆଯାଇଥିବା ସମୟ ପର୍ଯ୍ୟନ୍ତ ଅନଲାଇନ୍ ରୁହନ୍ତୁ ଏବଂ ଆୟ ନିଶ୍ଚିତ କରନ୍ତୁ।", h2:"ଲଗଇନ୍ କରି ରୋଜଗାର କରନ୍ତୁ", colHours:"ଲଗଇନ୍ ସମୟ", colAmt:"ନିଶ୍ଚିତ", popular:"ଲୋକପ୍ରିୟ", hours:"ଘଣ୍ଟା", g1:"ଆପଣଙ୍କ ଆୟ ନିଶ୍ଚିତ ପରିମାଣଠାରୁ କମ୍ ହେଲେ,", g2:"ପାର୍ଥକ୍ୟ ରାଶି Rapido ଦେବ।", notes:"ସକାଳ 8:00 ରୁ ରାତି 9:00 ପର୍ଯ୍ୟନ୍ତ ଅନଲାଇନ୍ ରୁହନ୍ତୁ · ନକଲି ରାଇଡ୍ ଗଣାଯିବ ନାହିଁ", cta:"ଅନଲାଇନ୍ ହୁଅନ୍ତୁ ଏବଂ ରୋଜଗାର ଆରମ୍ଭ କରନ୍ତୁ", fallbackCity:"ଆପଣଙ୍କ ସହର" },
+  as: { dir:"ltr", h1a:"লগইন কৰক আৰু", h1b:"গেৰাণ্টিযুক্ত উপাৰ্জন লাভ কৰক", sub:"তলৰ সময়লৈকে অনলাইনত থাকক আৰু আপোনাৰ উপাৰ্জন নিশ্চিত কৰক।", h2:"লগইন কৰক আৰু উপাৰ্জন কৰক", colHours:"লগইন সময়", colAmt:"গেৰাণ্টি", popular:"জনপ্ৰিয়", hours:"ঘণ্টা", g1:"আপোনাৰ উপাৰ্জন গেৰাণ্টিযুক্ত পৰিমাণতকৈ কম হ'লে,", g2:"পাৰ্থক্যৰ টকা Rapido-এ দিব।", notes:"পুৱা ৮:০০ৰ পৰা ৰাতি ৯:০০ লৈ অনলাইনত থাকক · নকল ৰাইড গণনা নহয়", cta:"অনলাইনলৈ যাওক আৰু উপাৰ্জন আৰম্ভ কৰক", fallbackCity:"আপোনাৰ চহৰ" },
+  ur: { dir:"rtl", h1a:"لاگ ان کریں اور", h1b:"یقینی آمدنی حاصل کریں", sub:"نیچے دیے گئے اوقات تک آن لائن رہیں اور اپنی آمدنی یقینی بنائیں۔", h2:"لاگ ان کریں اور کمائیں", colHours:"لاگ ان وقت", colAmt:"یقینی", popular:"مقبول", hours:"گھنٹے", g1:"اگر آپ کی آمدنی یقینی رقم سے کم ہو تو،", g2:"فرق کی رقم Rapido ادا کرے گا۔", notes:"صبح 8:00 سے رات 9:00 تک آن لائن رہیں · جعلی رائیڈز شمار نہیں ہوں گی", cta:"آن لائن جائیں اور کمانا شروع کریں", fallbackCity:"آپ کا شہر" }
+};
+
+(function () {
+  const params = new URLSearchParams(location.search);
+  const key = (params.get("city") || CONFIG.defaultCity).toLowerCase();
+  const city = CONFIG.cities[key] || { label: null, lang: "en", tag: "" };
+  const lang = (params.get("lang") && I18N[params.get("lang")]) ? params.get("lang") : (I18N[city.lang] ? city.lang : "en");
+  const T = I18N[lang];
+
+  // Language direction and labels
+  document.documentElement.lang = lang;
+  document.documentElement.dir = T.dir;
+  document.getElementById("cityPill").textContent = city.label || T.fallbackCity;
+
+  document.getElementById("h1a").textContent = T.h1a;
+  document.getElementById("h1b").textContent = T.h1b;
+  document.getElementById("heroSub").textContent = T.sub;
+  document.getElementById("tierH2").textContent = T.h2;
+  document.getElementById("colHours").textContent = T.colHours;
+  document.getElementById("colAmt").textContent = T.colAmt;
+  document.getElementById("g1").textContent = T.g1;
+  document.getElementById("g2").textContent = T.g2;
+  document.getElementById("notes").textContent = T.notes;
+  document.getElementById("ctaBtn").textContent = T.cta;
+  document.getElementById("ctaBtn").href = CONFIG.ctaUrl;
+
+  // Tier rows
+  const table = document.getElementById("tiers");
+  CONFIG.tiers.forEach(t => {
+    const row = document.createElement("div");
+    row.className = "tier-row" + (t.best ? " best" : "");
+    row.innerHTML = '<div class="hrs">' + t.hours + ' ' + T.hours + (t.best ? '<span class="tag">' + T.popular + '</span>' : '') + '</div><div class="amt">' + t.amount + '</div>';
+    table.appendChild(row);
+  });
+
+  // Thumbnail play button
+  const vid = document.getElementById("vid"), playBtn = document.getElementById("playBtn");
+  playBtn.addEventListener("click", () => { vid.play(); });
+  vid.addEventListener("play", () => playBtn.classList.add("hidden"));
+  vid.addEventListener("pause", () => playBtn.classList.remove("hidden"));
+  vid.addEventListener("ended", () => playBtn.classList.remove("hidden"));
+
+  // MG tag injection (per city tag type, plus global)
+  const tagHtml = [CONFIG.globalMgTag, CONFIG.mgTags[city.tag] || ""].filter(Boolean).join("\n");
+  if (tagHtml) document.getElementById("mg-slot").appendChild(document.createRange().createContextualFragment(tagHtml));
+})();
+</script>
+</body>
+</html>
