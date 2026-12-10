@@ -77,6 +77,13 @@
   .sticky-cta { padding:8px 14px 12px; }
   .sticky-cta .btn { padding:14px; }
   section#details { padding-top:4px; }
+  /* ---- Header and big call-to-scroll button ---- */
+  .header { background:linear-gradient(135deg,#0B0B0F 0%,#1B1B26 100%); padding:8px 12px; gap:0; }
+  .header img { width:auto; height:40px; background:#fff; padding:6px 16px; border-radius:999px; box-shadow:0 4px 12px rgba(0,0,0,.35); }
+  .down { margin-top:6px; gap:6px; color:#0B0B0F; }
+  .down .arrow { width:72px; height:72px; font-size:38px; font-weight:900; background:var(--yellow); border:4px solid #fff; box-shadow:0 0 0 0 rgba(255,214,10,.7), 0 8px 18px rgba(0,0,0,.3); animation:pulse 1.6s ease-out infinite; }
+  .down span:last-child { font-size:14px; font-weight:900; letter-spacing:.6px; text-transform:uppercase; background:#0B0B0F; color:var(--yellow); padding:6px 14px; border-radius:999px; }
+  @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(255,214,10,.7), 0 8px 18px rgba(0,0,0,.3); } 70% { box-shadow:0 0 0 18px rgba(255,214,10,0), 0 8px 18px rgba(0,0,0,.3); } 100% { box-shadow:0 0 0 0 rgba(255,214,10,0), 0 8px 18px rgba(0,0,0,.3); } }
 </style>
 </head>
 <body>
@@ -2420,7 +2427,7 @@ const CONFIG = {
    TRANSLATIONS (review by a native speaker before going live)
    ========================================================= */
 const I18N = {
-  en: { dir:"ltr", h1a:"Login &", h1b:"earn guaranteed", sub:"Stay online for the hours below and lock in your earnings.", h2:"Login & earn", colHours:"Login time", colAmt:"Guaranteed", popular:"POPULAR", hours:"Hours", g1:"If your earnings are less than the guaranteed amount,", g2:"Rapido will pay the difference.", notes:"Stay online 8:00 AM – 9:00 PM · Fake rides are not counted", cta:"Go Online & Start Earning", rule1:"Be available in core areas", rule2:"Accept all rides", scroll:"Tap for details", fallbackCity:"Your city" },
+  en: { dir:"ltr", h1a:"Login &", h1b:"earn guaranteed", sub:"Stay online for the hours below and lock in your earnings.", h2:"Login & earn", colHours:"Login time", colAmt:"Guaranteed", popular:"POPULAR", hours:"Hours", g1:"If your earnings are less than the guaranteed amount,", g2:"Rapido will pay the difference.", notes:"Stay online 8:00 AM – 9:00 PM · Fake rides are not counted", cta:"Go Online & Start Earning", rule1:"Be available in core areas", rule2:"Accept all rides", scroll:"Tap for more details", fallbackCity:"Your city" },
   hi: { dir:"ltr", h1a:"लॉगिन करें और", h1b:"गारंटीड कमाई पाएं", sub:"नीचे दिए घंटों तक ऑनलाइन रहें और अपनी कमाई पक्की करें।", h2:"लॉगिन करें और कमाएं", colHours:"लॉगिन समय", colAmt:"गारंटीड", popular:"लोकप्रिय", hours:"घंटे", g1:"अगर आपकी कमाई गारंटीड राशि से कम है, तो", g2:"Rapido अंतर की राशि देगा।", notes:"सुबह 8:00 से रात 9:00 बजे तक ऑनलाइन रहें · फेक राइड्स गिनी नहीं जाएंगी", cta:"ऑनलाइन जाएं और कमाई शुरू करें", rule1:"मुख्य इलाकों में उपलब्ध रहें", rule2:"सभी राइड्स स्वीकार करें", scroll:"विवरण देखें", fallbackCity:"आपका शहर" },
   ta: { dir:"ltr", h1a:"உள்நுழைந்து", h1b:"உத்தரவாத வருமானம் பெறுங்கள்", sub:"கீழே உள்ள நேரம் வரை ஆன்லைனில் இருங்கள், உங்கள் வருமானம் உறுதி.", h2:"உள்நுழைந்து சம்பாதியுங்கள்", colHours:"உள்நுழைவு நேரம்", colAmt:"உத்தரவாதம்", popular:"பிரபலம்", hours:"மணி", g1:"உங்கள் வருமானம் உத்தரவாதத் தொகையை விடக் குறைவாக இருந்தால்,", g2:"வித்தியாசத் தொகையை Rapido செலுத்தும்.", notes:"காலை 8:00 முதல் இரவு 9:00 வரை ஆன்லைனில் இருங்கள் · போலி ரைடுகள் கணக்கில் சேராது", cta:"ஆன்லைனுக்கு வந்து சம்பாதிக்கத் தொடங்கு", rule1:"முக்கிய பகுதிகளில் கிடைக்கவும்", rule2:"அனைத்து ரைடுகளையும் ஏற்கவும்", scroll:"விவரங்களுக்கு தட்டவும்", fallbackCity:"உங்கள் நகரம்" },
   kn: { dir:"ltr", h1a:"ಲಾಗಿನ್ ಮಾಡಿ ಮತ್ತು", h1b:"ಖಾತರಿ ಗಳಿಕೆ ಪಡೆಯಿರಿ", sub:"ಕೆಳಗಿನ ಗಂಟೆಗಳವರೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ ಮತ್ತು ನಿಮ್ಮ ಗಳಿಕೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.", h2:"ಲಾಗಿನ್ ಮಾಡಿ ಗಳಿಸಿ", colHours:"ಲಾಗಿನ್ ಸಮಯ", colAmt:"ಖಾತರಿ", popular:"ಜನಪ್ರಿಯ", hours:"ಗಂಟೆ", g1:"ನಿಮ್ಮ ಗಳಿಕೆ ಖಾತರಿ ಮೊತ್ತಕ್ಕಿಂತ ಕಡಿಮೆಯಿದ್ದರೆ,", g2:"ವ್ಯತ್ಯಾಸವನ್ನು Rapido ಪಾವತಿಸುತ್ತದೆ.", notes:"ಬೆಳಿಗ್ಗೆ 8:00 ರಿಂದ ರಾತ್ರಿ 9:00 ರವರೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ · ನಕಲಿ ರೈಡ್‌ಗಳನ್ನು ಎಣಿಸಲಾಗುವುದಿಲ್ಲ", cta:"ಆನ್‌ಲೈನ್ ಆಗಿ ಗಳಿಸಲು ಪ್ರಾರಂಭಿಸಿ", rule1:"ಪ್ರಮುಖ ಪ್ರದೇಶಗಳಲ್ಲಿ ಲಭ್ಯವಿರಿ", rule2:"ಎಲ್ಲಾ ರೈಡ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸಿ", scroll:"ವಿವರಗಳಿಗೆ ಟ್ಯಾಪ್ ಮಾಡಿ", fallbackCity:"ನಿಮ್ಮ ನಗರ" },
