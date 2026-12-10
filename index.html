@@ -59,7 +59,6 @@
 
 <header class="header">
   <img src="https://d1qu3jpdhlfovf.cloudfront.net/1469694336/assets/b200d6e0adde4ddebe53aea3589872fb.png" onerror="this.onerror=null;this.src='captain_logo.png';" alt="Rapido Captain">
-  <div class="city-pill" id="cityPill">Your city</div>
 </header>
 
 <div class="hero">
@@ -99,7 +98,6 @@
    ========================================================= */
 const CONFIG = {
   tiers: [
-    { hours: 3, amount: 200 },
     { hours: 5, amount: 350, best: true },
     { hours: 8, amount: 500 }
   ],
@@ -2377,7 +2375,7 @@ const CONFIG = {
  }
 },
   defaultCity: "default",
-  ctaUrl: "https://example.com/go-online",
+  ctaUrl: "https://rapido-captain.onelink.me/cpM4/x33b3ryv",
   // Paste the MG tag snippet for each tag type here
   mgTags: { "Login HR Based": "" },
   globalMgTag: ""
@@ -2412,7 +2410,6 @@ const I18N = {
   // Language direction and labels
   document.documentElement.lang = lang;
   document.documentElement.dir = T.dir;
-  document.getElementById("cityPill").textContent = city.label || T.fallbackCity;
 
   document.getElementById("h1a").textContent = T.h1a;
   document.getElementById("h1b").textContent = T.h1b;
