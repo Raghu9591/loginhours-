@@ -84,6 +84,7 @@
   .down .arrow { width:72px; height:72px; font-size:38px; font-weight:900; background:var(--yellow); border:4px solid #fff; box-shadow:0 0 0 0 rgba(255,214,10,.7), 0 8px 18px rgba(0,0,0,.3); animation:pulse 1.6s ease-out infinite; }
   .down span:last-child { font-size:14px; font-weight:900; letter-spacing:.6px; text-transform:uppercase; background:#0B0B0F; color:var(--yellow); padding:6px 14px; border-radius:999px; }
   @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(255,214,10,.7), 0 8px 18px rgba(0,0,0,.3); } 70% { box-shadow:0 0 0 18px rgba(255,214,10,0), 0 8px 18px rgba(0,0,0,.3); } 100% { box-shadow:0 0 0 0 rgba(255,214,10,0), 0 8px 18px rgba(0,0,0,.3); } }
+  .lang-sel { margin-top:6px; font-size:14px; font-weight:700; padding:7px 14px; border-radius:10px; border:none; background:#fff; color:var(--black); }
 </style>
 </head>
 <body>
@@ -91,6 +92,7 @@
 
 <header class="header">
   <img src="https://d1qu3jpdhlfovf.cloudfront.net/1469694336/assets/b200d6e0adde4ddebe53aea3589872fb.png" onerror="this.onerror=null;this.src='captain_logo.png';" alt="Rapido Captain">
+  <select id="langSel" class="lang-sel" aria-label="Language"></select>
 </header>
 
 <div class="hero" style="display:none">
@@ -2446,36 +2448,49 @@ const I18N = {
   const params = new URLSearchParams(location.search);
   const key = (params.get("city") || CONFIG.defaultCity).toLowerCase();
   const city = CONFIG.cities[key] || { label: null, lang: "en", tag: "" };
-  const lang = (params.get("lang") && I18N[params.get("lang")]) ? params.get("lang") : (I18N[city.lang] ? city.lang : "en");
-  const T = I18N[lang];
+  const initial = (params.get("lang") && I18N[params.get("lang")]) ? params.get("lang") : (I18N[city.lang] ? city.lang : "en");
 
-  // Language direction and labels
-  document.documentElement.lang = lang;
-  document.documentElement.dir = T.dir;
+  // Dropdown: English and Hindi, plus the city's own language if it is different
+  const NAMES = { en:"English", hi:"हिन्दी", ta:"தமிழ்", kn:"ಕನ್ನಡ", te:"తెలుగు", ml:"മലയാളം", bn:"বাংলা", mr:"मराठी", gu:"ગુજરાતી", pa:"ਪੰਜਾਬੀ", or:"ଓଡ଼ିଆ", as:"অসমীয়া", ur:"اردو" };
+  const sel = document.getElementById("langSel");
+  const opts = ["en", "hi"];
+  if (!opts.includes(initial)) opts.push(initial);
+  sel.innerHTML = opts.map(c => '<option value="' + c + '">' + NAMES[c] + '</option>').join("");
 
-  document.getElementById("h1a").textContent = T.h1a;
-  document.getElementById("h1b").textContent = T.h1b;
-  document.getElementById("heroSub").textContent = T.sub;
-  document.getElementById("tierH2").textContent = T.h2;
-  document.getElementById("colHours").textContent = T.colHours;
-  document.getElementById("colAmt").textContent = T.colAmt;
-  document.getElementById("g1").textContent = T.g1;
-  document.getElementById("g2").textContent = T.g2;
-  document.getElementById("notes").textContent = T.notes;
-  document.getElementById("ctaBtn").textContent = T.cta;
-  document.getElementById("rule1").textContent = T.rule1;
-  document.getElementById("rule2").textContent = T.rule2;
-  document.getElementById("scrollTxt").textContent = T.scroll;
+  function applyLang(lang) {
+    const T = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = T.dir;
+    sel.value = lang;
+    document.getElementById("h1a").textContent = T.h1a;
+    document.getElementById("h1b").textContent = T.h1b;
+    document.getElementById("heroSub").textContent = T.sub;
+    document.getElementById("tierH2").textContent = T.h2;
+    document.getElementById("colHours").textContent = T.colHours;
+    document.getElementById("colAmt").textContent = T.colAmt;
+    document.getElementById("g1").textContent = T.g1;
+    document.getElementById("g2").textContent = T.g2;
+    document.getElementById("notes").textContent = T.notes;
+    document.getElementById("ctaBtn").textContent = T.cta;
+    document.getElementById("rule1").textContent = T.rule1;
+    document.getElementById("rule2").textContent = T.rule2;
+    document.getElementById("scrollTxt").textContent = T.scroll;
+
+    // Tier rows, rebuilt in the chosen language
+    const table = document.getElementById("tiers");
+    table.querySelectorAll(".tier-row").forEach(r => r.remove());
+    CONFIG.tiers.forEach(t => {
+      const row = document.createElement("div");
+      row.className = "tier-row" + (t.best ? " best" : "");
+      row.innerHTML = '<div class="hrs">' + t.hours + ' ' + T.hours + (t.best ? '<span class="tag">' + T.popular + '</span>' : '') + '</div><div class="amt">' + t.amount + '</div>';
+      table.appendChild(row);
+    });
+  }
+
+  sel.addEventListener("change", () => applyLang(sel.value));
+  applyLang(initial);
+
   document.getElementById("ctaBtn").href = CONFIG.ctaUrl;
-
-  // Tier rows
-  const table = document.getElementById("tiers");
-  CONFIG.tiers.forEach(t => {
-    const row = document.createElement("div");
-    row.className = "tier-row" + (t.best ? " best" : "");
-    row.innerHTML = '<div class="hrs">' + t.hours + ' ' + T.hours + (t.best ? '<span class="tag">' + T.popular + '</span>' : '') + '</div><div class="amt">' + t.amount + '</div>';
-    table.appendChild(row);
-  });
 
   // Thumbnail play button
   const vid = document.getElementById("vid"), playBtn = document.getElementById("playBtn");
@@ -2484,7 +2499,7 @@ const I18N = {
   vid.addEventListener("pause", () => playBtn.classList.remove("hidden"));
   vid.addEventListener("ended", () => playBtn.classList.remove("hidden"));
 
-  // MG tag injection (per city tag type, plus global)
+  // MG tag (per tag type, plus global)
   const tagHtml = [CONFIG.globalMgTag, CONFIG.mgTags[city.tag] || ""].filter(Boolean).join("\n");
   if (tagHtml) document.getElementById("mg-slot").appendChild(document.createRange().createContextualFragment(tagHtml));
 })();
