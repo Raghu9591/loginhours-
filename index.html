@@ -2509,5 +2509,61 @@ const I18N = {
   if (tagHtml) document.getElementById("mg-slot").appendChild(document.createRange().createContextualFragment(tagHtml));
 })();
 </script>
+<script>
+/* ---- Tracking: paste the Apps Script web app URL and set a page id per page ---- */
+const ANALYTICS = { endpoint: "https://script.google.com/macros/s/AKfycbxQ9_iW-rZK2NI6JalaMRPYMi5ncCpDslmIFxbJARtR67CEmxQ5imTMs_bC_Cw0BP27AQ/exec", pageId: "login_hours_en" };
+(function () {
+  if (!ANALYTICS.endpoint || ANALYTICS.endpoint.indexOf("PASTE_") === 0) return;
+
+  // Anonymous ids only: no name, phone or other personal data
+  function getId(store, key) {
+    try {
+      let id = store.getItem(key);
+      if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); store.setItem(key, id); }
+      return id;
+    } catch (e) { return "anon"; }
+  }
+  const visitorId = getId(localStorage, "rc_visitor");
+  const sessionId = getId(sessionStorage, "rc_session");
+  const city = (new URLSearchParams(location.search).get("city") || "unknown").toLowerCase();
+
+  function send(event, value) {
+    const payload = JSON.stringify({
+      page_id: ANALYTICS.pageId, event: event, value: value === undefined ? "" : value,
+      visitor_id: visitorId, session_id: sessionId, city: city,
+      lang: document.documentElement.lang, referrer: document.referrer,
+      user_agent: navigator.userAgent, screen: window.innerWidth + "x" + window.innerHeight
+    });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(ANALYTICS.endpoint, new Blob([payload], { type: "text/plain" }));
+    } else {
+      fetch(ANALYTICS.endpoint, { method: "POST", mode: "no-cors", body: payload, keepalive: true });
+    }
+  }
+
+  send("page_view");
+
+  const vid = document.getElementById("vid");
+  let plays = 0, maxWatched = 0, sentLeave = false;
+  vid.addEventListener("play", () => { plays++; send("video_play", plays); });
+  vid.addEventListener("ended", () => send("video_complete", 1));
+  vid.addEventListener("timeupdate", () => { if (vid.currentTime > maxWatched) maxWatched = vid.currentTime; });
+
+  document.getElementById("ctaBtn").addEventListener("click", () => send("cta_click", 1));
+  document.getElementById("langSel").addEventListener("change", e => send("lang_change", e.target.value));
+  document.querySelector(".down").addEventListener("click", () => send("scroll_to_details", 1));
+
+  // Time on page and video seconds, sent once when the visitor leaves or hides the page
+  const start = Date.now();
+  function leave() {
+    if (sentLeave) return;
+    sentLeave = true;
+    send("time_on_page", Math.round((Date.now() - start) / 1000));
+    send("video_seconds_watched", Math.round(maxWatched));
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leave(); else sentLeave = false; });
+  window.addEventListener("pagehide", leave);
+})();
+</script>
 </body>
 </html>
