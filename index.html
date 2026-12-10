@@ -7,11 +7,12 @@
 <style>
   :root { --yellow:#FFD60A; --yellow-dark:#E6BE00; --black:#0B0B0F; --ink:#1A1A22; --muted:#6B6B78; --radius:18px; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Gujarati","Noto Sans Gurmukhi","Noto Sans Oriya","Noto Sans Arabic",Helvetica,Arial,sans-serif; background:#F5F5F7; color:var(--ink); padding-bottom:96px; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Gujarati","Noto Sans Gurmukhi","Noto Sans Oriya","Noto Sans Arabic",Helvetica,Arial,sans-serif; background:linear-gradient(180deg,#DBEAFE 0%,#EFF6FF 60%,#FFFFFF 100%); min-height:100vh; color:var(--ink); padding-bottom:84px; -webkit-font-smoothing:antialiased; }
+  html { background:#EFF6FF; }
   #mg-slot { display:none; }
 
-  .header { background:#fff; padding:22px 16px 14px; display:flex; flex-direction:column; align-items:center; gap:6px; }
-  .header img { width:150px; height:auto; display:block; }
+  .header { background:#fff; padding:10px 16px 8px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .header img { width:90px; height:auto; display:block; }
   .city-pill { font-size:12px; font-weight:700; background:var(--black); color:var(--yellow); padding:4px 12px; border-radius:999px; }
 
   .hero { background:linear-gradient(170deg,#1B1B26 0%,var(--black) 75%); color:#fff; text-align:center; padding:22px 18px 28px; }
@@ -19,17 +20,17 @@
   .hero h1 span { color:var(--yellow); }
   .hero .sub { margin-top:8px; font-size:15px; color:#D7D7E0; }
 
-  section { padding:22px 16px; max-width:560px; margin:0 auto; }
+  section { padding:8px 14px; max-width:560px; margin:0 auto; }
   h2 { font-size:18px; font-weight:900; text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
   h2::before { content:""; width:5px; height:18px; background:var(--yellow); border-radius:3px; }
 
-  .video-wrap { position:relative; border-radius:var(--radius); overflow:hidden; background:#000; aspect-ratio:9/16; max-width:300px; margin:0 auto; box-shadow:0 10px 26px rgba(0,0,0,.2); }
+  .video-wrap { position:relative; border-radius:var(--radius); overflow:hidden; background:#000; aspect-ratio:9/16; max-width:180px; margin:0 auto; box-shadow:0 10px 26px rgba(0,0,0,.2); }
   .video-wrap video { width:100%; height:100%; object-fit:cover; display:block; }
   .play-btn { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:72px; height:72px; border-radius:50%; border:none; background:var(--yellow); color:var(--black); font-size:30px; padding-left:6px; box-shadow:0 6px 18px rgba(0,0,0,.4); cursor:pointer; }
   .play-btn.hidden { display:none; }
 
   .tiers { background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.08); }
-  .tier-head,.tier-row { display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:14px 16px; }
+  .tier-head,.tier-row { display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:8px 14px; }
   .tier-head { background:var(--black); color:var(--yellow); font-size:12px; font-weight:800; text-transform:uppercase; }
   .tier-row { border-top:1px solid #ECECF1; }
   .tier-row:nth-child(even) { background:#FAFAFC; }
@@ -39,10 +40,10 @@
   .tier-row .amt::before { content:"₹"; font-size:18px; margin-right:2px; }
   .tag { display:inline-block; font-size:10px; font-weight:800; background:var(--black); color:var(--yellow); padding:2px 6px; border-radius:4px; margin-inline-start:6px; vertical-align:middle; }
 
-  .guarantee { background:#fff; border:2px dashed var(--yellow-dark); border-radius:var(--radius); padding:14px 16px; font-size:15px; text-align:center; }
+  .guarantee { background:#fff; border:2px dashed var(--yellow-dark); border-radius:var(--radius); padding:8px 12px; font-size:12px; text-align:center; }
   .guarantee strong { background:var(--yellow); padding:0 4px; }
 
-  .notes { background:var(--black); color:#fff; border-radius:var(--radius); padding:14px 16px; font-size:14px; text-align:center; }
+  .notes { background:var(--black); color:#fff; border-radius:var(--radius); padding:8px 12px; font-size:12px; text-align:center; }
 
   .sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:10; background:#fff; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow:0 -8px 24px rgba(0,0,0,.12); }
   .btn { display:block; text-align:center; text-decoration:none; background:var(--yellow); color:var(--black); font-weight:900; font-size:18px; padding:16px; border-radius:14px; box-shadow:0 6px 0 var(--yellow-dark); }
@@ -52,6 +53,19 @@
     body { padding-bottom:0; }
     .sticky-cta { position:sticky; bottom:16px; max-width:560px; margin:0 auto 24px; border-radius:18px; }
   }
+  /* ---- Compact one-fold layout ---- */
+  .header { padding:6px 12px 4px; }
+  .header img { width:56px; }
+  .fold { min-height:calc(100vh - 56px); min-height:calc(100dvh - 56px); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:4px 10px 0; }
+  .fold .video-wrap { max-width:none; height:calc(100vh - 210px); height:calc(100dvh - 210px); aspect-ratio:9/16; margin:0; }
+  .fold .video-wrap video { object-fit:contain; }
+  .down { display:flex; flex-direction:column; align-items:center; gap:2px; margin-top:8px; text-decoration:none; color:#1E3A8A; font-size:12px; font-weight:800; }
+  .down .arrow { width:40px; height:40px; border-radius:50%; background:var(--yellow); color:var(--black); display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 4px 10px rgba(0,0,0,.2); animation:bob 1.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(5px); } }
+  .rules { list-style:none; display:grid; gap:8px; margin-bottom:12px; }
+  .rules li { background:#fff; border-left:5px solid var(--yellow); border-radius:12px; padding:10px 12px; font-size:15px; font-weight:700; }
+  #details { scroll-margin-top:8px; }
+  .sticky-cta { position:static; box-shadow:none; background:transparent; padding:12px 14px 20px; max-width:560px; margin:0 auto; }
 </style>
 </head>
 <body>
@@ -61,23 +75,29 @@
   <img src="https://d1qu3jpdhlfovf.cloudfront.net/1469694336/assets/b200d6e0adde4ddebe53aea3589872fb.png" onerror="this.onerror=null;this.src='captain_logo.png';" alt="Rapido Captain">
 </header>
 
-<div class="hero">
+<div class="hero" style="display:none">
   <h1><span id="h1a"></span> <span id="h1b"></span></h1>
   <p class="sub" id="heroSub"></p>
 </div>
 
-<section>
+<section class="fold">
   <div class="video-wrap">
     <video id="vid" src="login_hours_video.mp4" poster="login_hours_thumb.jpg" playsinline controls preload="metadata"></video>
     <button class="play-btn" id="playBtn" aria-label="Play video">&#9654;</button>
   </div>
+  <a class="down" href="#details"><span class="arrow">&#8595;</span><span id="scrollTxt"></span></a>
 </section>
 
-<section>
+<section id="details">
   <h2 id="tierH2"></h2>
   <div class="tiers" id="tiers">
     <div class="tier-head"><div id="colHours"></div><div id="colAmt" style="text-align:end"></div></div>
   </div>
+</section>
+
+<section class="after-table">
+  <img class="clusters" src="top_clusters.png" alt="Top clusters: Railway Station, Bus Stand, Top Colleges" style="display:block; width:100%; max-width:420px; height:auto; margin:0 auto 12px; border-radius:14px;">
+  <ul class="rules"><li id="rule1"></li><li id="rule2"></li></ul>
 </section>
 
 <section>
@@ -2385,19 +2405,19 @@ const CONFIG = {
    TRANSLATIONS (review by a native speaker before going live)
    ========================================================= */
 const I18N = {
-  en: { dir:"ltr", h1a:"Login &", h1b:"earn guaranteed", sub:"Stay online for the hours below and lock in your earnings.", h2:"Login & earn", colHours:"Login time", colAmt:"Guaranteed", popular:"POPULAR", hours:"Hours", g1:"If your earnings are less than the guaranteed amount,", g2:"Rapido will pay the difference.", notes:"Stay online 8:00 AM – 9:00 PM · Fake rides are not counted", cta:"Go Online & Start Earning", fallbackCity:"Your city" },
-  hi: { dir:"ltr", h1a:"लॉगिन करें और", h1b:"गारंटीड कमाई पाएं", sub:"नीचे दिए घंटों तक ऑनलाइन रहें और अपनी कमाई पक्की करें।", h2:"लॉगिन करें और कमाएं", colHours:"लॉगिन समय", colAmt:"गारंटीड", popular:"लोकप्रिय", hours:"घंटे", g1:"अगर आपकी कमाई गारंटीड राशि से कम है, तो", g2:"Rapido अंतर की राशि देगा।", notes:"सुबह 8:00 से रात 9:00 बजे तक ऑनलाइन रहें · फेक राइड्स गिनी नहीं जाएंगी", cta:"ऑनलाइन जाएं और कमाई शुरू करें", fallbackCity:"आपका शहर" },
-  ta: { dir:"ltr", h1a:"உள்நுழைந்து", h1b:"உத்தரவாத வருமானம் பெறுங்கள்", sub:"கீழே உள்ள நேரம் வரை ஆன்லைனில் இருங்கள், உங்கள் வருமானம் உறுதி.", h2:"உள்நுழைந்து சம்பாதியுங்கள்", colHours:"உள்நுழைவு நேரம்", colAmt:"உத்தரவாதம்", popular:"பிரபலம்", hours:"மணி", g1:"உங்கள் வருமானம் உத்தரவாதத் தொகையை விடக் குறைவாக இருந்தால்,", g2:"வித்தியாசத் தொகையை Rapido செலுத்தும்.", notes:"காலை 8:00 முதல் இரவு 9:00 வரை ஆன்லைனில் இருங்கள் · போலி ரைடுகள் கணக்கில் சேராது", cta:"ஆன்லைனுக்கு வந்து சம்பாதிக்கத் தொடங்கு", fallbackCity:"உங்கள் நகரம்" },
-  kn: { dir:"ltr", h1a:"ಲಾಗಿನ್ ಮಾಡಿ ಮತ್ತು", h1b:"ಖಾತರಿ ಗಳಿಕೆ ಪಡೆಯಿರಿ", sub:"ಕೆಳಗಿನ ಗಂಟೆಗಳವರೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ ಮತ್ತು ನಿಮ್ಮ ಗಳಿಕೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.", h2:"ಲಾಗಿನ್ ಮಾಡಿ ಗಳಿಸಿ", colHours:"ಲಾಗಿನ್ ಸಮಯ", colAmt:"ಖಾತರಿ", popular:"ಜನಪ್ರಿಯ", hours:"ಗಂಟೆ", g1:"ನಿಮ್ಮ ಗಳಿಕೆ ಖಾತರಿ ಮೊತ್ತಕ್ಕಿಂತ ಕಡಿಮೆಯಿದ್ದರೆ,", g2:"ವ್ಯತ್ಯಾಸವನ್ನು Rapido ಪಾವತಿಸುತ್ತದೆ.", notes:"ಬೆಳಿಗ್ಗೆ 8:00 ರಿಂದ ರಾತ್ರಿ 9:00 ರವರೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ · ನಕಲಿ ರೈಡ್‌ಗಳನ್ನು ಎಣಿಸಲಾಗುವುದಿಲ್ಲ", cta:"ಆನ್‌ಲೈನ್ ಆಗಿ ಗಳಿಸಲು ಪ್ರಾರಂಭಿಸಿ", fallbackCity:"ನಿಮ್ಮ ನಗರ" },
-  te: { dir:"ltr", h1a:"లాగిన్ అవ్వండి,", h1b:"గ్యారంటీ ఆదాయం పొందండి", sub:"కింద ఉన్న గంటల వరకు ఆన్‌లైన్‌లో ఉండి మీ ఆదాయాన్ని పక్కాగా పొందండి.", h2:"లాగిన్ అయ్యి సంపాదించండి", colHours:"లాగిన్ సమయం", colAmt:"గ్యారంటీ", popular:"ప్రాచుర్యం", hours:"గంటలు", g1:"మీ ఆదాయం గ్యారంటీ మొత్తం కంటే తక్కువైతే,", g2:"ఆ తేడాను Rapido చెల్లిస్తుంది.", notes:"ఉదయం 8:00 నుండి రాత్రి 9:00 వరకు ఆన్‌లైన్‌లో ఉండండి · ఫేక్ రైడ్స్ లెక్కించబడవు", cta:"ఆన్‌లైన్‌కి వెళ్లి సంపాదించడం మొదలుపెట్టండి", fallbackCity:"మీ నగరం" },
-  ml: { dir:"ltr", h1a:"ലോഗിൻ ചെയ്ത്", h1b:"ഉറപ്പായ വരുമാനം നേടൂ", sub:"താഴെയുള്ള സമയം വരെ ഓൺലൈനിൽ തുടരൂ, വരുമാനം ഉറപ്പാക്കൂ.", h2:"ലോഗിൻ ചെയ്ത് നേടൂ", colHours:"ലോഗിൻ സമയം", colAmt:"ഉറപ്പായത്", popular:"ജനപ്രിയം", hours:"മണിക്കൂർ", g1:"നിങ്ങളുടെ വരുമാനം ഉറപ്പായ തുകയേക്കാൾ കുറവാണെങ്കിൽ,", g2:"വ്യത്യാസം Rapido നൽകും.", notes:"രാവിലെ 8:00 മുതൽ രാത്രി 9:00 വരെ ഓൺലൈനിൽ തുടരൂ · വ്യാജ റൈഡുകൾ കണക്കാക്കില്ല", cta:"ഓൺലൈനാവൂ, സമ്പാദിച്ചു തുടങ്ങൂ", fallbackCity:"നിങ്ങളുടെ നഗരം" },
-  bn: { dir:"ltr", h1a:"লগইন করুন এবং", h1b:"গ্যারান্টিড আয় পান", sub:"নিচের সময় পর্যন্ত অনলাইনে থাকুন এবং আপনার আয় নিশ্চিত করুন।", h2:"লগইন করে আয় করুন", colHours:"লগইন সময়", colAmt:"গ্যারান্টিড", popular:"জনপ্রিয়", hours:"ঘণ্টা", g1:"আপনার আয় গ্যারান্টিড পরিমাণের কম হলে,", g2:"পার্থক্য Rapido দেবে।", notes:"সকাল ৮:০০ থেকে রাত ৯:০০ পর্যন্ত অনলাইনে থাকুন · ফেক রাইড গণনা হবে না", cta:"অনলাইনে যান, আয় শুরু করুন", fallbackCity:"আপনার শহর" },
-  mr: { dir:"ltr", h1a:"लॉगिन करा आणि", h1b:"हमखास कमाई मिळवा", sub:"खाली दिलेल्या तासांपर्यंत ऑनलाइन रहा आणि तुमची कमाई निश्चित करा.", h2:"लॉगिन करा आणि कमवा", colHours:"लॉगिन वेळ", colAmt:"हमखास", popular:"लोकप्रिय", hours:"तास", g1:"तुमची कमाई हमखास रकमेपेक्षा कमी असल्यास,", g2:"फरकाची रक्कम Rapido देईल.", notes:"सकाळी 8:00 ते रात्री 9:00 ऑनलाइन रहा · फेक राईड मोजल्या जाणार नाहीत", cta:"ऑनलाइन जा आणि कमाई सुरू करा", fallbackCity:"तुमचे शहर" },
-  gu: { dir:"ltr", h1a:"લોગિન કરો અને", h1b:"ગેરંટીડ કમાણી મેળવો", sub:"નીચેના કલાકો સુધી ઓનલાઇન રહો અને તમારી કમાણી પાક્કી કરો.", h2:"લોગિન કરો અને કમાઓ", colHours:"લોગિન સમય", colAmt:"ગેરંટીડ", popular:"લોકપ્રિય", hours:"કલાક", g1:"જો તમારી કમાણી ગેરંટીડ રકમ કરતાં ઓછી હોય, તો", g2:"તફાવતની રકમ Rapido ચૂકવશે.", notes:"સવારે 8:00 થી રાત્રે 9:00 સુધી ઓનલાઇન રહો · ફેક રાઇડ્સ ગણાશે નહીં", cta:"ઓનલાઇન જાઓ અને કમાણી શરૂ કરો", fallbackCity:"તમારું શહેર" },
-  pa: { dir:"ltr", h1a:"ਲਾਗਇਨ ਕਰੋ ਅਤੇ", h1b:"ਗਾਰੰਟੀਡ ਕਮਾਈ ਪਾਓ", sub:"ਹੇਠਾਂ ਦਿੱਤੇ ਘੰਟਿਆਂ ਤੱਕ ਆਨਲਾਈਨ ਰਹੋ ਅਤੇ ਆਪਣੀ ਕਮਾਈ ਪੱਕੀ ਕਰੋ।", h2:"ਲਾਗਇਨ ਕਰੋ ਅਤੇ ਕਮਾਓ", colHours:"ਲਾਗਇਨ ਸਮਾਂ", colAmt:"ਗਾਰੰਟੀ", popular:"ਮਸ਼ਹੂਰ", hours:"ਘੰਟੇ", g1:"ਜੇ ਤੁਹਾਡੀ ਕਮਾਈ ਗਾਰੰਟੀਡ ਰਕਮ ਤੋਂ ਘੱਟ ਹੈ, ਤਾਂ", g2:"ਫ਼ਰਕ ਦੀ ਰਕਮ Rapido ਦੇਵੇਗਾ।", notes:"ਸਵੇਰੇ 8:00 ਤੋਂ ਰਾਤ 9:00 ਤੱਕ ਆਨਲਾਈਨ ਰਹੋ · ਫੇਕ ਰਾਈਡਾਂ ਦੀ ਗਿਣਤੀ ਨਹੀਂ ਹੋਵੇਗੀ", cta:"ਆਨਲਾਈਨ ਜਾਓ ਅਤੇ ਕਮਾਈ ਸ਼ੁਰੂ ਕਰੋ", fallbackCity:"ਤੁਹਾਡਾ ਸ਼ਹਿਰ" },
-  or: { dir:"ltr", h1a:"ଲଗଇନ୍ କରନ୍ତୁ ଏବଂ", h1b:"ନିଶ୍ଚିତ ରୋଜଗାର ପାଆନ୍ତୁ", sub:"ତଳେ ଦିଆଯାଇଥିବା ସମୟ ପର୍ଯ୍ୟନ୍ତ ଅନଲାଇନ୍ ରୁହନ୍ତୁ ଏବଂ ଆୟ ନିଶ୍ଚିତ କରନ୍ତୁ।", h2:"ଲଗଇନ୍ କରି ରୋଜଗାର କରନ୍ତୁ", colHours:"ଲଗଇନ୍ ସମୟ", colAmt:"ନିଶ୍ଚିତ", popular:"ଲୋକପ୍ରିୟ", hours:"ଘଣ୍ଟା", g1:"ଆପଣଙ୍କ ଆୟ ନିଶ୍ଚିତ ପରିମାଣଠାରୁ କମ୍ ହେଲେ,", g2:"ପାର୍ଥକ୍ୟ ରାଶି Rapido ଦେବ।", notes:"ସକାଳ 8:00 ରୁ ରାତି 9:00 ପର୍ଯ୍ୟନ୍ତ ଅନଲାଇନ୍ ରୁହନ୍ତୁ · ନକଲି ରାଇଡ୍ ଗଣାଯିବ ନାହିଁ", cta:"ଅନଲାଇନ୍ ହୁଅନ୍ତୁ ଏବଂ ରୋଜଗାର ଆରମ୍ଭ କରନ୍ତୁ", fallbackCity:"ଆପଣଙ୍କ ସହର" },
-  as: { dir:"ltr", h1a:"লগইন কৰক আৰু", h1b:"গেৰাণ্টিযুক্ত উপাৰ্জন লাভ কৰক", sub:"তলৰ সময়লৈকে অনলাইনত থাকক আৰু আপোনাৰ উপাৰ্জন নিশ্চিত কৰক।", h2:"লগইন কৰক আৰু উপাৰ্জন কৰক", colHours:"লগইন সময়", colAmt:"গেৰাণ্টি", popular:"জনপ্ৰিয়", hours:"ঘণ্টা", g1:"আপোনাৰ উপাৰ্জন গেৰাণ্টিযুক্ত পৰিমাণতকৈ কম হ'লে,", g2:"পাৰ্থক্যৰ টকা Rapido-এ দিব।", notes:"পুৱা ৮:০০ৰ পৰা ৰাতি ৯:০০ লৈ অনলাইনত থাকক · নকল ৰাইড গণনা নহয়", cta:"অনলাইনলৈ যাওক আৰু উপাৰ্জন আৰম্ভ কৰক", fallbackCity:"আপোনাৰ চহৰ" },
-  ur: { dir:"rtl", h1a:"لاگ ان کریں اور", h1b:"یقینی آمدنی حاصل کریں", sub:"نیچے دیے گئے اوقات تک آن لائن رہیں اور اپنی آمدنی یقینی بنائیں۔", h2:"لاگ ان کریں اور کمائیں", colHours:"لاگ ان وقت", colAmt:"یقینی", popular:"مقبول", hours:"گھنٹے", g1:"اگر آپ کی آمدنی یقینی رقم سے کم ہو تو،", g2:"فرق کی رقم Rapido ادا کرے گا۔", notes:"صبح 8:00 سے رات 9:00 تک آن لائن رہیں · جعلی رائیڈز شمار نہیں ہوں گی", cta:"آن لائن جائیں اور کمانا شروع کریں", fallbackCity:"آپ کا شہر" }
+  en: { dir:"ltr", h1a:"Login &", h1b:"earn guaranteed", sub:"Stay online for the hours below and lock in your earnings.", h2:"Login & earn", colHours:"Login time", colAmt:"Guaranteed", popular:"POPULAR", hours:"Hours", g1:"If your earnings are less than the guaranteed amount,", g2:"Rapido will pay the difference.", notes:"Stay online 8:00 AM – 9:00 PM · Fake rides are not counted", cta:"Go Online & Start Earning", rule1:"Be available in core areas", rule2:"Accept all rides", scroll:"Tap for details", fallbackCity:"Your city" },
+  hi: { dir:"ltr", h1a:"लॉगिन करें और", h1b:"गारंटीड कमाई पाएं", sub:"नीचे दिए घंटों तक ऑनलाइन रहें और अपनी कमाई पक्की करें।", h2:"लॉगिन करें और कमाएं", colHours:"लॉगिन समय", colAmt:"गारंटीड", popular:"लोकप्रिय", hours:"घंटे", g1:"अगर आपकी कमाई गारंटीड राशि से कम है, तो", g2:"Rapido अंतर की राशि देगा।", notes:"सुबह 8:00 से रात 9:00 बजे तक ऑनलाइन रहें · फेक राइड्स गिनी नहीं जाएंगी", cta:"ऑनलाइन जाएं और कमाई शुरू करें", rule1:"मुख्य इलाकों में उपलब्ध रहें", rule2:"सभी राइड्स स्वीकार करें", scroll:"विवरण देखें", fallbackCity:"आपका शहर" },
+  ta: { dir:"ltr", h1a:"உள்நுழைந்து", h1b:"உத்தரவாத வருமானம் பெறுங்கள்", sub:"கீழே உள்ள நேரம் வரை ஆன்லைனில் இருங்கள், உங்கள் வருமானம் உறுதி.", h2:"உள்நுழைந்து சம்பாதியுங்கள்", colHours:"உள்நுழைவு நேரம்", colAmt:"உத்தரவாதம்", popular:"பிரபலம்", hours:"மணி", g1:"உங்கள் வருமானம் உத்தரவாதத் தொகையை விடக் குறைவாக இருந்தால்,", g2:"வித்தியாசத் தொகையை Rapido செலுத்தும்.", notes:"காலை 8:00 முதல் இரவு 9:00 வரை ஆன்லைனில் இருங்கள் · போலி ரைடுகள் கணக்கில் சேராது", cta:"ஆன்லைனுக்கு வந்து சம்பாதிக்கத் தொடங்கு", rule1:"முக்கிய பகுதிகளில் கிடைக்கவும்", rule2:"அனைத்து ரைடுகளையும் ஏற்கவும்", scroll:"விவரங்களுக்கு தட்டவும்", fallbackCity:"உங்கள் நகரம்" },
+  kn: { dir:"ltr", h1a:"ಲಾಗಿನ್ ಮಾಡಿ ಮತ್ತು", h1b:"ಖಾತರಿ ಗಳಿಕೆ ಪಡೆಯಿರಿ", sub:"ಕೆಳಗಿನ ಗಂಟೆಗಳವರೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ ಮತ್ತು ನಿಮ್ಮ ಗಳಿಕೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.", h2:"ಲಾಗಿನ್ ಮಾಡಿ ಗಳಿಸಿ", colHours:"ಲಾಗಿನ್ ಸಮಯ", colAmt:"ಖಾತರಿ", popular:"ಜನಪ್ರಿಯ", hours:"ಗಂಟೆ", g1:"ನಿಮ್ಮ ಗಳಿಕೆ ಖಾತರಿ ಮೊತ್ತಕ್ಕಿಂತ ಕಡಿಮೆಯಿದ್ದರೆ,", g2:"ವ್ಯತ್ಯಾಸವನ್ನು Rapido ಪಾವತಿಸುತ್ತದೆ.", notes:"ಬೆಳಿಗ್ಗೆ 8:00 ರಿಂದ ರಾತ್ರಿ 9:00 ರವರೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ · ನಕಲಿ ರೈಡ್‌ಗಳನ್ನು ಎಣಿಸಲಾಗುವುದಿಲ್ಲ", cta:"ಆನ್‌ಲೈನ್ ಆಗಿ ಗಳಿಸಲು ಪ್ರಾರಂಭಿಸಿ", rule1:"ಪ್ರಮುಖ ಪ್ರದೇಶಗಳಲ್ಲಿ ಲಭ್ಯವಿರಿ", rule2:"ಎಲ್ಲಾ ರೈಡ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸಿ", scroll:"ವಿವರಗಳಿಗೆ ಟ್ಯಾಪ್ ಮಾಡಿ", fallbackCity:"ನಿಮ್ಮ ನಗರ" },
+  te: { dir:"ltr", h1a:"లాగిన్ అవ్వండి,", h1b:"గ్యారంటీ ఆదాయం పొందండి", sub:"కింద ఉన్న గంటల వరకు ఆన్‌లైన్‌లో ఉండి మీ ఆదాయాన్ని పక్కాగా పొందండి.", h2:"లాగిన్ అయ్యి సంపాదించండి", colHours:"లాగిన్ సమయం", colAmt:"గ్యారంటీ", popular:"ప్రాచుర్యం", hours:"గంటలు", g1:"మీ ఆదాయం గ్యారంటీ మొత్తం కంటే తక్కువైతే,", g2:"ఆ తేడాను Rapido చెల్లిస్తుంది.", notes:"ఉదయం 8:00 నుండి రాత్రి 9:00 వరకు ఆన్‌లైన్‌లో ఉండండి · ఫేక్ రైడ్స్ లెక్కించబడవు", cta:"ఆన్‌లైన్‌కి వెళ్లి సంపాదించడం మొదలుపెట్టండి", rule1:"ప్రధాన ప్రాంతాల్లో అందుబాటులో ఉండండి", rule2:"అన్ని రైడ్‌లను అంగీకరించండి", scroll:"వివరాల కోసం నొక్కండి", fallbackCity:"మీ నగరం" },
+  ml: { dir:"ltr", h1a:"ലോഗിൻ ചെയ്ത്", h1b:"ഉറപ്പായ വരുമാനം നേടൂ", sub:"താഴെയുള്ള സമയം വരെ ഓൺലൈനിൽ തുടരൂ, വരുമാനം ഉറപ്പാക്കൂ.", h2:"ലോഗിൻ ചെയ്ത് നേടൂ", colHours:"ലോഗിൻ സമയം", colAmt:"ഉറപ്പായത്", popular:"ജനപ്രിയം", hours:"മണിക്കൂർ", g1:"നിങ്ങളുടെ വരുമാനം ഉറപ്പായ തുകയേക്കാൾ കുറവാണെങ്കിൽ,", g2:"വ്യത്യാസം Rapido നൽകും.", notes:"രാവിലെ 8:00 മുതൽ രാത്രി 9:00 വരെ ഓൺലൈനിൽ തുടരൂ · വ്യാജ റൈഡുകൾ കണക്കാക്കില്ല", cta:"ഓൺലൈനാവൂ, സമ്പാദിച്ചു തുടങ്ങൂ", rule1:"പ്രധാന സ്ഥലങ്ങളിൽ ലഭ്യമായിരിക്കൂ", rule2:"എല്ലാ റൈഡുകളും സ്വീകരിക്കൂ", scroll:"വിവരങ്ങൾക്ക് ടാപ്പ് ചെയ്യൂ", fallbackCity:"നിങ്ങളുടെ നഗരം" },
+  bn: { dir:"ltr", h1a:"লগইন করুন এবং", h1b:"গ্যারান্টিড আয় পান", sub:"নিচের সময় পর্যন্ত অনলাইনে থাকুন এবং আপনার আয় নিশ্চিত করুন।", h2:"লগইন করে আয় করুন", colHours:"লগইন সময়", colAmt:"গ্যারান্টিড", popular:"জনপ্রিয়", hours:"ঘণ্টা", g1:"আপনার আয় গ্যারান্টিড পরিমাণের কম হলে,", g2:"পার্থক্য Rapido দেবে।", notes:"সকাল ৮:০০ থেকে রাত ৯:০০ পর্যন্ত অনলাইনে থাকুন · ফেক রাইড গণনা হবে না", cta:"অনলাইনে যান, আয় শুরু করুন", rule1:"মূল এলাকায় উপলব্ধ থাকুন", rule2:"সব রাইড গ্রহণ করুন", scroll:"বিস্তারিত দেখুন", fallbackCity:"আপনার শহর" },
+  mr: { dir:"ltr", h1a:"लॉगिन करा आणि", h1b:"हमखास कमाई मिळवा", sub:"खाली दिलेल्या तासांपर्यंत ऑनलाइन रहा आणि तुमची कमाई निश्चित करा.", h2:"लॉगिन करा आणि कमवा", colHours:"लॉगिन वेळ", colAmt:"हमखास", popular:"लोकप्रिय", hours:"तास", g1:"तुमची कमाई हमखास रकमेपेक्षा कमी असल्यास,", g2:"फरकाची रक्कम Rapido देईल.", notes:"सकाळी 8:00 ते रात्री 9:00 ऑनलाइन रहा · फेक राईड मोजल्या जाणार नाहीत", cta:"ऑनलाइन जा आणि कमाई सुरू करा", rule1:"मुख्य भागात उपलब्ध रहा", rule2:"सर्व राईड स्वीकारा", scroll:"तपशील पाहण्यासाठी टॅप करा", fallbackCity:"तुमचे शहर" },
+  gu: { dir:"ltr", h1a:"લોગિન કરો અને", h1b:"ગેરંટીડ કમાણી મેળવો", sub:"નીચેના કલાકો સુધી ઓનલાઇન રહો અને તમારી કમાણી પાક્કી કરો.", h2:"લોગિન કરો અને કમાઓ", colHours:"લોગિન સમય", colAmt:"ગેરંટીડ", popular:"લોકપ્રિય", hours:"કલાક", g1:"જો તમારી કમાણી ગેરંટીડ રકમ કરતાં ઓછી હોય, તો", g2:"તફાવતની રકમ Rapido ચૂકવશે.", notes:"સવારે 8:00 થી રાત્રે 9:00 સુધી ઓનલાઇન રહો · ફેક રાઇડ્સ ગણાશે નહીં", cta:"ઓનલાઇન જાઓ અને કમાણી શરૂ કરો", rule1:"મુખ્ય વિસ્તારોમાં ઉપલબ્ધ રહો", rule2:"બધી રાઇડ સ્વીકારો", scroll:"વિગતો માટે ટૅપ કરો", fallbackCity:"તમારું શહેર" },
+  pa: { dir:"ltr", h1a:"ਲਾਗਇਨ ਕਰੋ ਅਤੇ", h1b:"ਗਾਰੰਟੀਡ ਕਮਾਈ ਪਾਓ", sub:"ਹੇਠਾਂ ਦਿੱਤੇ ਘੰਟਿਆਂ ਤੱਕ ਆਨਲਾਈਨ ਰਹੋ ਅਤੇ ਆਪਣੀ ਕਮਾਈ ਪੱਕੀ ਕਰੋ।", h2:"ਲਾਗਇਨ ਕਰੋ ਅਤੇ ਕਮਾਓ", colHours:"ਲਾਗਇਨ ਸਮਾਂ", colAmt:"ਗਾਰੰਟੀ", popular:"ਮਸ਼ਹੂਰ", hours:"ਘੰਟੇ", g1:"ਜੇ ਤੁਹਾਡੀ ਕਮਾਈ ਗਾਰੰਟੀਡ ਰਕਮ ਤੋਂ ਘੱਟ ਹੈ, ਤਾਂ", g2:"ਫ਼ਰਕ ਦੀ ਰਕਮ Rapido ਦੇਵੇਗਾ।", notes:"ਸਵੇਰੇ 8:00 ਤੋਂ ਰਾਤ 9:00 ਤੱਕ ਆਨਲਾਈਨ ਰਹੋ · ਫੇਕ ਰਾਈਡਾਂ ਦੀ ਗਿਣਤੀ ਨਹੀਂ ਹੋਵੇਗੀ", cta:"ਆਨਲਾਈਨ ਜਾਓ ਅਤੇ ਕਮਾਈ ਸ਼ੁਰੂ ਕਰੋ", rule1:"ਮੁੱਖ ਇਲਾਕਿਆਂ ਵਿੱਚ ਉਪਲਬਧ ਰਹੋ", rule2:"ਸਾਰੀਆਂ ਰਾਈਡਾਂ ਸਵੀਕਾਰ ਕਰੋ", scroll:"ਵੇਰਵਿਆਂ ਲਈ ਟੈਪ ਕਰੋ", fallbackCity:"ਤੁਹਾਡਾ ਸ਼ਹਿਰ" },
+  or: { dir:"ltr", h1a:"ଲଗଇନ୍ କରନ୍ତୁ ଏବଂ", h1b:"ନିଶ୍ଚିତ ରୋଜଗାର ପାଆନ୍ତୁ", sub:"ତଳେ ଦିଆଯାଇଥିବା ସମୟ ପର୍ଯ୍ୟନ୍ତ ଅନଲାଇନ୍ ରୁହନ୍ତୁ ଏବଂ ଆୟ ନିଶ୍ଚିତ କରନ୍ତୁ।", h2:"ଲଗଇନ୍ କରି ରୋଜଗାର କରନ୍ତୁ", colHours:"ଲଗଇନ୍ ସମୟ", colAmt:"ନିଶ୍ଚିତ", popular:"ଲୋକପ୍ରିୟ", hours:"ଘଣ୍ଟା", g1:"ଆପଣଙ୍କ ଆୟ ନିଶ୍ଚିତ ପରିମାଣଠାରୁ କମ୍ ହେଲେ,", g2:"ପାର୍ଥକ୍ୟ ରାଶି Rapido ଦେବ।", notes:"ସକାଳ 8:00 ରୁ ରାତି 9:00 ପର୍ଯ୍ୟନ୍ତ ଅନଲାଇନ୍ ରୁହନ୍ତୁ · ନକଲି ରାଇଡ୍ ଗଣାଯିବ ନାହିଁ", cta:"ଅନଲାଇନ୍ ହୁଅନ୍ତୁ ଏବଂ ରୋଜଗାର ଆରମ୍ଭ କରନ୍ତୁ", rule1:"ମୁଖ୍ୟ ଅଞ୍ଚଳରେ ଉପଲବ୍ଧ ରୁହନ୍ତୁ", rule2:"ସବୁ ରାଇଡ୍ ଗ୍ରହଣ କରନ୍ତୁ", scroll:"ବିବରଣୀ ପାଇଁ ଟ୍ୟାପ୍ କରନ୍ତୁ", fallbackCity:"ଆପଣଙ୍କ ସହର" },
+  as: { dir:"ltr", h1a:"লগইন কৰক আৰু", h1b:"গেৰাণ্টিযুক্ত উপাৰ্জন লাভ কৰক", sub:"তলৰ সময়লৈকে অনলাইনত থাকক আৰু আপোনাৰ উপাৰ্জন নিশ্চিত কৰক।", h2:"লগইন কৰক আৰু উপাৰ্জন কৰক", colHours:"লগইন সময়", colAmt:"গেৰাণ্টি", popular:"জনপ্ৰিয়", hours:"ঘণ্টা", g1:"আপোনাৰ উপাৰ্জন গেৰাণ্টিযুক্ত পৰিমাণতকৈ কম হ'লে,", g2:"পাৰ্থক্যৰ টকা Rapido-এ দিব।", notes:"পুৱা ৮:০০ৰ পৰা ৰাতি ৯:০০ লৈ অনলাইনত থাকক · নকল ৰাইড গণনা নহয়", cta:"অনলাইনলৈ যাওক আৰু উপাৰ্জন আৰম্ভ কৰক", rule1:"মুখ্য ঠাইবোৰত উপলব্ধ থাকক", rule2:"সকলো ৰাইড গ্ৰহণ কৰক", scroll:"বিৱৰণৰ বাবে টিপক", fallbackCity:"আপোনাৰ চহৰ" },
+  ur: { dir:"rtl", h1a:"لاگ ان کریں اور", h1b:"یقینی آمدنی حاصل کریں", sub:"نیچے دیے گئے اوقات تک آن لائن رہیں اور اپنی آمدنی یقینی بنائیں۔", h2:"لاگ ان کریں اور کمائیں", colHours:"لاگ ان وقت", colAmt:"یقینی", popular:"مقبول", hours:"گھنٹے", g1:"اگر آپ کی آمدنی یقینی رقم سے کم ہو تو،", g2:"فرق کی رقم Rapido ادا کرے گا۔", notes:"صبح 8:00 سے رات 9:00 تک آن لائن رہیں · جعلی رائیڈز شمار نہیں ہوں گی", cta:"آن لائن جائیں اور کمانا شروع کریں", rule1:"اہم علاقوں میں دستیاب رہیں", rule2:"تمام رائیڈز قبول کریں", scroll:"تفصیلات کے لیے ٹیپ کریں", fallbackCity:"آپ کا شہر" }
 };
 
 (function () {
@@ -2421,6 +2441,9 @@ const I18N = {
   document.getElementById("g2").textContent = T.g2;
   document.getElementById("notes").textContent = T.notes;
   document.getElementById("ctaBtn").textContent = T.cta;
+  document.getElementById("rule1").textContent = T.rule1;
+  document.getElementById("rule2").textContent = T.rule2;
+  document.getElementById("scrollTxt").textContent = T.scroll;
   document.getElementById("ctaBtn").href = CONFIG.ctaUrl;
 
   // Tier rows
