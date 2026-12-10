@@ -85,6 +85,11 @@
   .down span:last-child { font-size:14px; font-weight:900; letter-spacing:.6px; text-transform:uppercase; background:#0B0B0F; color:var(--yellow); padding:6px 14px; border-radius:999px; }
   @keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(255,214,10,.7), 0 8px 18px rgba(0,0,0,.3); } 70% { box-shadow:0 0 0 18px rgba(255,214,10,0), 0 8px 18px rgba(0,0,0,.3); } 100% { box-shadow:0 0 0 0 rgba(255,214,10,0), 0 8px 18px rgba(0,0,0,.3); } }
   .lang-sel { margin-top:6px; font-size:14px; font-weight:700; padding:7px 14px; border-radius:10px; border:none; background:#fff; color:var(--black); }
+  .video-wrap video::-webkit-media-controls-overlay-play-button { display:none !important; }
+  .video-wrap video::-webkit-media-controls-start-playback-button { display:none !important; }
+  .play-btn { display:flex; align-items:center; justify-content:center; padding:0; left:50%; top:50%; transform:translate(-50%,-50%); }
+  .play-btn svg { display:block; margin-left:4px; }
+  .header img { height:56px; padding:8px 20px; }
 </style>
 </head>
 <body>
@@ -103,7 +108,7 @@
 <section class="fold">
   <div class="video-wrap">
     <video id="vid" src="login_hours_video.mp4" poster="login_hours_thumb.jpg" playsinline controls preload="metadata"></video>
-    <button class="play-btn" id="playBtn" aria-label="Play video">&#9654;</button>
+    <button class="play-btn" id="playBtn" aria-label="Play video"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0B0B0F"/></svg></button>
   </div>
   <a class="down" href="#details"><span class="arrow">&#8595;</span><span id="scrollTxt"></span></a>
 </section>
