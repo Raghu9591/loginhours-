@@ -2423,6 +2423,8 @@ const CONFIG = {
   "tag": "Login HR Based"
  }
 },
+  // Video per language: English file for English, Hindi file for Hindi (other languages use English)
+  videos: { en: "login_hours_english.mp4", hi: "login_hours_video.mp4" },
   defaultCity: "default",
   ctaUrl: "https://rapido-captain.onelink.me/cpM4/x33b3ryv",
   // Paste the MG tag snippet for each tag type here
@@ -2467,6 +2469,14 @@ const I18N = {
     document.documentElement.lang = lang;
     document.documentElement.dir = T.dir;
     sel.value = lang;
+    // Swap the video to the language's file
+    const vidEl = document.getElementById("vid");
+    const wanted = CONFIG.videos[lang] || CONFIG.videos.en;
+    if (vidEl.getAttribute("src") !== wanted) {
+      vidEl.setAttribute("src", wanted);
+      vidEl.load();
+      document.getElementById("playBtn").classList.remove("hidden");
+    }
     document.getElementById("h1a").textContent = T.h1a;
     document.getElementById("h1b").textContent = T.h1b;
     document.getElementById("heroSub").textContent = T.sub;
