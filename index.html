@@ -90,6 +90,14 @@
   .play-btn { display:flex; align-items:center; justify-content:center; padding:0; left:50%; top:50%; transform:translate(-50%,-50%); }
   .play-btn svg { display:block; margin-left:4px; }
   .header img { height:56px; padding:8px 20px; }
+  .phone-box { max-width:560px; margin:0 auto; padding:8px 14px; }
+  .phone-box label { display:block; font-size:14px; font-weight:800; margin-bottom:6px; }
+  .phone-row { display:flex; gap:8px; }
+  .phone-row input { flex:1; min-width:0; font-size:16px; padding:12px; border-radius:12px; border:2px solid #C7D2FE; background:#fff; }
+  .phone-row button { font-size:15px; font-weight:900; padding:0 16px; border:none; border-radius:12px; background:#0B0B0F; color:var(--yellow); }
+  .phone-msg { font-size:13px; font-weight:700; min-height:18px; margin-top:6px; color:#166534; }
+  .phone-msg.err { color:#B91C1C; }
+  .phone-consent { font-size:11px; color:#334155; margin-top:4px; }
 </style>
 </head>
 <body>
@@ -131,6 +139,16 @@
 
 <section>
   <div class="notes" id="notes"></div>
+</section>
+
+<section class="phone-box">
+  <label for="phoneIn">Captain mobile number</label>
+  <div class="phone-row">
+    <input id="phoneIn" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national">
+    <button id="phoneBtn" type="button">Submit</button>
+  </div>
+  <p class="phone-msg" id="phoneMsg"></p>
+  <p class="phone-consent">By submitting, you agree Rapido can contact you on this number.</p>
 </section>
 
 <div class="sticky-cta">
@@ -2531,7 +2549,7 @@ const ANALYTICS = { endpoint: "https://script.google.com/macros/s/AKfycbxQ9_iW-r
     const payload = JSON.stringify({
       page_id: ANALYTICS.pageId, event: event, value: value === undefined ? "" : value,
       visitor_id: visitorId, session_id: sessionId, city: city,
-      lang: document.documentElement.lang, referrer: document.referrer,
+      lang: document.documentElement.lang, referrer: document.referrer, page_url: location.href,
       user_agent: navigator.userAgent, screen: window.innerWidth + "x" + window.innerHeight
     });
     if (navigator.sendBeacon) {
@@ -2563,6 +2581,21 @@ const ANALYTICS = { endpoint: "https://script.google.com/macros/s/AKfycbxQ9_iW-r
   }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") leave(); else sentLeave = false; });
   window.addEventListener("pagehide", leave);
+
+  // Captain phone number
+  const phoneIn = document.getElementById("phoneIn"), phoneMsg = document.getElementById("phoneMsg");
+  document.getElementById("phoneBtn").addEventListener("click", () => {
+    const digits = phoneIn.value.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      phoneMsg.textContent = "Please enter a valid 10-digit mobile number.";
+      phoneMsg.className = "phone-msg err";
+      return;
+    }
+    send("phone_submitted", digits);
+    phoneMsg.textContent = "Thank you! We have your number.";
+    phoneMsg.className = "phone-msg";
+    phoneIn.value = "";
+  });
 })();
 </script>
 </body>
