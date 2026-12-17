@@ -2525,6 +2525,8 @@ const I18N = {
 <script>
 /* ---- Tracking: paste the Apps Script web app URL and set a page id per page ---- */
 const ANALYTICS = { endpoint: "https://script.google.com/macros/s/AKfycbxQ9_iW-rZK2NI6JalaMRPYMi5ncCpDslmIFxbJARtR67CEmxQ5imTMs_bC_Cw0BP27AQ/exec", pageId: "login_hours_en" };
+// Cloudflare Worker that returns the visitor city (paste the Worker URL here)
+const GEO_URL = "https://captain-geo.raghu-dp.workers.dev/";
 (function () {
   if (!ANALYTICS.endpoint || ANALYTICS.endpoint.indexOf("PASTE_") === 0) return;
 
@@ -2539,11 +2541,20 @@ const ANALYTICS = { endpoint: "https://script.google.com/macros/s/AKfycbxQ9_iW-r
   const visitorId = getId(localStorage, "rc_visitor");
   const sessionId = getId(sessionStorage, "rc_session");
   const city = (new URLSearchParams(location.search).get("city") || "unknown").toLowerCase();
+  let geoCity = "";
+  try { geoCity = sessionStorage.getItem("rc_geo") || ""; } catch (e) {}
+  const geoDone = (geoCity || !GEO_URL) ? Promise.resolve() : Promise.race([
+    fetch(GEO_URL).then(r => r.json()).then(j => {
+      geoCity = j.city || "unknown";
+      try { sessionStorage.setItem("rc_geo", geoCity); } catch (e) {}
+    }).catch(() => {}),
+    new Promise(res => setTimeout(res, 1500))
+  ]);
 
   function send(event, value) {
     const payload = JSON.stringify({
       page_id: ANALYTICS.pageId, event: event, value: value === undefined ? "" : value,
-      visitor_id: visitorId, session_id: sessionId, city: city,
+      visitor_id: visitorId, session_id: sessionId, city: city, geo_city: geoCity,
       lang: document.documentElement.lang, referrer: document.referrer, page_url: location.href,
       user_agent: navigator.userAgent, screen: window.innerWidth + "x" + window.innerHeight
     });
@@ -2554,7 +2565,7 @@ const ANALYTICS = { endpoint: "https://script.google.com/macros/s/AKfycbxQ9_iW-r
     }
   }
 
-  send("page_view");
+  geoDone.then(() => send("page_view"));
 
   const vid = document.getElementById("vid");
   let plays = 0, maxWatched = 0, sentLeave = false;
